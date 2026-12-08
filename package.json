@@ -1,0 +1,10 @@
+{
+  "name": "character-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "人物角色生成器：表单化角色参数 → 提示词 → 出图（Web 本地工具）",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
