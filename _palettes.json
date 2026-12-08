@@ -1,0 +1,287 @@
+{
+ "white": [
+  "#b9b2a6",
+  "#eee8dc",
+  "#fffdf9"
+ ],
+ "silverwhite": [
+  "#a9aaae",
+  "#dfe0e4",
+  "#fbfbfd"
+ ],
+ "silvergrey": [
+  "#8d8f96",
+  "#c3c6cd",
+  "#edeff3"
+ ],
+ "ashgrey": [
+  "#6f7076",
+  "#a5a7ae",
+  "#d6d8de"
+ ],
+ "oatgrey": [
+  "#8a8172",
+  "#bdb3a2",
+  "#e6dfd2"
+ ],
+ "flaxen": [
+  "#a4823f",
+  "#dcc07a",
+  "#f6ecd0"
+ ],
+ "linen": [
+  "#a4885c",
+  "#dcc49a",
+  "#f4e9d8"
+ ],
+ "lightgold": [
+  "#b98f3a",
+  "#eccb74",
+  "#fbeec4"
+ ],
+ "brightgold": [
+  "#c08a22",
+  "#f2cf59",
+  "#fdf0b8"
+ ],
+ "honeygold": [
+  "#a8752a",
+  "#dcae55",
+  "#f5e0ab"
+ ],
+ "brown": [
+  "#4e3423",
+  "#875a38",
+  "#c29a74"
+ ],
+ "goldbrown": [
+  "#7d5620",
+  "#b98a44",
+  "#e6cf9e"
+ ],
+ "chestnut": [
+  "#6b3c22",
+  "#a9683f",
+  "#dfb894"
+ ],
+ "redbrown": [
+  "#6a2f22",
+  "#a65741",
+  "#dcae9b"
+ ],
+ "deepchest": [
+  "#4a2118",
+  "#85442f",
+  "#c69a86"
+ ],
+ "coffeebrown": [
+  "#3d2a1e",
+  "#6d5140",
+  "#ab907c"
+ ],
+ "choco": [
+  "#32211a",
+  "#5b4034",
+  "#9a7d6c"
+ ],
+ "black": [
+  "#141519",
+  "#2c2f38",
+  "#666a78"
+ ],
+ "blueblack": [
+  "#141926",
+  "#2b3550",
+  "#647192"
+ ],
+ "inkblue": [
+  "#16283a",
+  "#2d4f70",
+  "#7396b5"
+ ],
+ "navy": [
+  "#182540",
+  "#314d7b",
+  "#7a94bd"
+ ],
+ "seablue": [
+  "#25536e",
+  "#4a8fb0",
+  "#a8d3e4"
+ ],
+ "skyblue": [
+  "#3f7ba5",
+  "#79b5d6",
+  "#c8e6f4"
+ ],
+ "lightblue": [
+  "#5f93b7",
+  "#9cc7de",
+  "#dceef8"
+ ],
+ "waterblue": [
+  "#6ea8b8",
+  "#a5d2dc",
+  "#e0f4f7"
+ ],
+ "iceblue": [
+  "#8fa9c4",
+  "#c3d7e9",
+  "#f0f8ff"
+ ],
+ "greyblue": [
+  "#58697d",
+  "#8ba0b4",
+  "#cbd8e3"
+ ],
+ "mint": [
+  "#4e8168",
+  "#8fc2a3",
+  "#d8efe1"
+ ],
+ "inkgreen": [
+  "#1f4034",
+  "#3d7360",
+  "#8fb8a6"
+ ],
+ "emerald": [
+  "#1d5c45",
+  "#3f9a78",
+  "#a9dcc9"
+ ],
+ "deeppurple": [
+  "#33204a",
+  "#5d3d80",
+  "#a68fc0"
+ ],
+ "violet": [
+  "#523173",
+  "#8a5cb0",
+  "#cdb4e2"
+ ],
+ "lightpurple": [
+  "#7a5b9c",
+  "#b394cf",
+  "#e4d6f2"
+ ],
+ "palePurple": [
+  "#9a86b4",
+  "#cbb9dd",
+  "#f0e8f8"
+ ],
+ "lavender": [
+  "#8568a8",
+  "#b39ccd",
+  "#e2d5f0"
+ ],
+ "silverpurple": [
+  "#7e7794",
+  "#b3aec4",
+  "#e8e5f0"
+ ],
+ "pinkpurple": [
+  "#8a5a90",
+  "#bb8ec2",
+  "#e8d0ea"
+ ],
+ "rosered": [
+  "#8d2f42",
+  "#c05a6e",
+  "#eeaab6"
+ ],
+ "lightpink": [
+  "#c07d90",
+  "#e8b3c0",
+  "#fae0e6"
+ ],
+ "peachpink": [
+  "#c48280",
+  "#eba9a4",
+  "#fcdcd8"
+ ],
+ "crimson": [
+  "#7d1f28",
+  "#b83a46",
+  "#e39aa0"
+ ],
+ "wine": [
+  "#5a1b28",
+  "#8f3247",
+  "#c9879a"
+ ],
+ "orangeRed": [
+  "#a03c1c",
+  "#d06a3d",
+  "#f2b393"
+ ],
+ "jade": [
+  "#2a6b52",
+  "#5aa885",
+  "#bfe6d2"
+ ],
+ "amber": [
+  "#8a5a1a",
+  "#c89234",
+  "#f4d79a"
+ ],
+ "ambergold": [
+  "#96651d",
+  "#d0a03f",
+  "#f7e0a8"
+ ],
+ "goldyellow": [
+  "#a87f18",
+  "#e0b83c",
+  "#fbe9a6"
+ ],
+ "honey": [
+  "#9b6f22",
+  "#dcae55",
+  "#f6e2b0"
+ ],
+ "purple": [
+  "#41276b",
+  "#6d4a9c",
+  "#c3a9e0"
+ ],
+ "palepurple": [
+  "#8d7ba8",
+  "#bdaad8",
+  "#ece2f6"
+ ],
+ "rose": [
+  "#9c3247",
+  "#c95f76",
+  "#f0b3c1"
+ ],
+ "blue": [
+  "#1f4a86",
+  "#3f79c4",
+  "#b3cdf0"
+ ],
+ "deepblue": [
+  "#102c5c",
+  "#2a5797",
+  "#93b6e2"
+ ],
+ "grey": [
+  "#5c5f66",
+  "#8a8e96",
+  "#c9ccd2"
+ ],
+ "deepbrown": [
+  "#3a2418",
+  "#6b4a33",
+  "#a98a73"
+ ],
+ "orange": [
+  "#a5501c",
+  "#d47f3f",
+  "#f5c39b"
+ ],
+ "gold": [
+  "#9a7418",
+  "#d3aa3c",
+  "#f8e3a2"
+ ]
+}
