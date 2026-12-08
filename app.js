@@ -123,8 +123,8 @@ function paintEyes() {
   const leftId = hetero ? state.eyes.left : state.eyes.same;
   $("#eyeLeftName").textContent = (hetero ? "左眼 · " : "") + nameOf(MODEL.eyeColors, leftId);
   $("#eyeRightName").textContent = nameOf(MODEL.eyeColors, state.eyes.right);
-  $("#eyeLeftColors").innerHTML = swatches(MODEL.eyeColors, leftId, `data-eye="${hetero ? "left" : "same"}"`);
-  $("#eyeRightColors").innerHTML = hetero ? swatches(MODEL.eyeColors, state.eyes.right, 'data-eye="right"') : "";
+  $("#eyeLeftColors").innerHTML = swatches(MODEL.eyeColors, leftId, "data-eye");
+  $("#eyeRightColors").innerHTML = hetero ? swatches(MODEL.eyeColors, state.eyes.right, "data-eye") : "";
 }
 
 /* ---------------- 服装 ---------------- */
@@ -567,8 +567,9 @@ function bind() {
   $(".pane[data-pane=eyes]").onclick = (e) => {
     const b = e.target.closest("[data-eye]"); if (!b) return;
     const v = b.getAttribute("data-eye");
-    if (b.closest("#eyeLeftWrap")) state.eyes.left = v;
-    else if (b.closest("#eyeRightWrap")) state.eyes.right = v;
+    if (!state.eyes.hetero) state.eyes.same = v;
+    else if (b.closest("#eyeLeftColors")) state.eyes.left = v;
+    else if (b.closest("#eyeRightColors")) state.eyes.right = v;
     else state.eyes.same = v;
     paintEyes(); updatePrompt();
   };
