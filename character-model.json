@@ -1,0 +1,2295 @@
+{
+ "_note": "通用人物模型的参数空间。只存数据，不含生图逻辑。改这里就换维度。2026-12-07 首版：只有发色表 + 脸型表完整，其余维度按方案第三节填齐。",
+ "version": 3,
+ "style": {
+  "id": "anime",
+  "text": "画风：干净的日系动漫风格，清晰的线稿描边，赛璐璐上色配一层柔和阴影，眼睛大而有神、虹膜渐变带高光，头发以成束的发绺表现层次，不要水彩、不要绘本感、不要厚涂、不要写实",
+  "negative": "不要水彩、不要绘本感、不要厚涂、不要写实"
+ },
+ "hairColors": [
+  {
+   "id": "white",
+   "name": "白",
+   "text": "纯白色"
+  },
+  {
+   "id": "silverwhite",
+   "name": "银白",
+   "text": "银白色，带一点冷光"
+  },
+  {
+   "id": "silvergrey",
+   "name": "银灰",
+   "text": "银灰色"
+  },
+  {
+   "id": "ashgrey",
+   "name": "灰白",
+   "text": "灰白色，偏冷的雾灰"
+  },
+  {
+   "id": "oatgrey",
+   "name": "燕麦灰",
+   "text": "燕麦灰色，暖调浅灰"
+  },
+  {
+   "id": "flaxen",
+   "name": "浅亚麻",
+   "text": "浅亚麻色"
+  },
+  {
+   "id": "linen",
+   "name": "亚麻金",
+   "text": "亚麻金色"
+  },
+  {
+   "id": "lightgold",
+   "name": "浅金",
+   "text": "浅金色"
+  },
+  {
+   "id": "brightgold",
+   "name": "亮金",
+   "text": "亮金色，带阳光感"
+  },
+  {
+   "id": "honeygold",
+   "name": "蜜金",
+   "text": "蜜金色"
+  },
+  {
+   "id": "brown",
+   "name": "棕色",
+   "text": "棕色（温暖的栗褐色）"
+  },
+  {
+   "id": "goldbrown",
+   "name": "金棕",
+   "text": "金棕色"
+  },
+  {
+   "id": "chestnut",
+   "name": "栗棕",
+   "text": "栗棕色"
+  },
+  {
+   "id": "redbrown",
+   "name": "红棕",
+   "text": "红棕色"
+  },
+  {
+   "id": "deepchest",
+   "name": "深栗",
+   "text": "深栗色"
+  },
+  {
+   "id": "coffeebrown",
+   "name": "咖啡棕",
+   "text": "咖啡棕色"
+  },
+  {
+   "id": "choco",
+   "name": "巧克力棕",
+   "text": "巧克力棕色"
+  },
+  {
+   "id": "black",
+   "name": "黑",
+   "text": "纯黑色"
+  },
+  {
+   "id": "blueblack",
+   "name": "深蓝黑",
+   "text": "深蓝黑色，光下有蓝调"
+  },
+  {
+   "id": "inkblue",
+   "name": "深墨蓝",
+   "text": "深墨蓝色"
+  },
+  {
+   "id": "navy",
+   "name": "海军蓝",
+   "text": "海军蓝色"
+  },
+  {
+   "id": "seablue",
+   "name": "海中蓝",
+   "text": "海中蓝色"
+  },
+  {
+   "id": "skyblue",
+   "name": "天蓝",
+   "text": "天蓝色"
+  },
+  {
+   "id": "lightblue",
+   "name": "浅蓝",
+   "text": "浅蓝色"
+  },
+  {
+   "id": "waterblue",
+   "name": "水蓝",
+   "text": "水蓝色"
+  },
+  {
+   "id": "iceblue",
+   "name": "冰蓝",
+   "text": "冰蓝色"
+  },
+  {
+   "id": "greyblue",
+   "name": "灰蓝",
+   "text": "灰蓝色"
+  },
+  {
+   "id": "mint",
+   "name": "薄荷绿",
+   "text": "薄荷绿色"
+  },
+  {
+   "id": "inkgreen",
+   "name": "墨绿",
+   "text": "墨绿色"
+  },
+  {
+   "id": "emerald",
+   "name": "翠绿",
+   "text": "翠绿色"
+  },
+  {
+   "id": "deeppurple",
+   "name": "深紫",
+   "text": "深紫色"
+  },
+  {
+   "id": "violet",
+   "name": "紫罗兰",
+   "text": "紫罗兰色"
+  },
+  {
+   "id": "lightpurple",
+   "name": "浅紫",
+   "text": "浅紫色"
+  },
+  {
+   "id": "palePurple",
+   "name": "淡紫",
+   "text": "淡紫色"
+  },
+  {
+   "id": "lavender",
+   "name": "薰衣草",
+   "text": "薰衣草紫"
+  },
+  {
+   "id": "silverpurple",
+   "name": "银紫",
+   "text": "银紫色"
+  },
+  {
+   "id": "pinkpurple",
+   "name": "粉紫",
+   "text": "粉紫色"
+  },
+  {
+   "id": "rosered",
+   "name": "玫粉",
+   "text": "玫粉色"
+  },
+  {
+   "id": "lightpink",
+   "name": "浅粉",
+   "text": "浅粉色"
+  },
+  {
+   "id": "peachpink",
+   "name": "桃粉",
+   "text": "桃粉色"
+  },
+  {
+   "id": "crimson",
+   "name": "绯红",
+   "text": "绯红色"
+  },
+  {
+   "id": "wine",
+   "name": "酒红",
+   "text": "酒红色"
+  },
+  {
+   "id": "orangeRed",
+   "name": "橙红",
+   "text": "橙红色"
+  }
+ ],
+ "hairLengths": [
+  {
+   "id": "ear",
+   "name": "齐耳",
+   "text": "齐耳"
+  },
+  {
+   "id": "chin",
+   "name": "齐下巴",
+   "text": "齐下巴"
+  },
+  {
+   "id": "shoulder",
+   "name": "及肩",
+   "text": "及肩"
+  },
+  {
+   "id": "past",
+   "name": "过肩",
+   "text": "过肩"
+  },
+  {
+   "id": "midback",
+   "name": "后背中段",
+   "text": "垂到后背中段"
+  },
+  {
+   "id": "waist",
+   "name": "及腰",
+   "text": "及腰"
+  },
+  {
+   "id": "pastwaist",
+   "name": "过腰",
+   "text": "过腰"
+  },
+  {
+   "id": "ankle",
+   "name": "及踝",
+   "text": "长及脚踝"
+  }
+ ],
+ "hairShapes": [
+  {
+   "id": "straight",
+   "name": "顺直",
+   "text": "顺直长发",
+   "tied": false
+  },
+  {
+   "id": "slightwave",
+   "name": "微卷",
+   "text": "微微卷曲的长发",
+   "tied": false
+  },
+  {
+   "id": "bigwave",
+   "name": "大波浪",
+   "text": "大波浪卷长发",
+   "tied": false
+  },
+  {
+   "id": "fluffy",
+   "name": "蓬松碎发",
+   "text": "蓬松凌乱的碎发",
+   "tied": false
+  },
+  {
+   "id": "inward",
+   "name": "内扣",
+   "text": "发尾内扣的长发",
+   "tied": false
+  },
+  {
+   "id": "outward",
+   "name": "外翻",
+   "text": "发尾外翻的长发",
+   "tied": false
+  },
+  {
+   "id": "braid",
+   "name": "编发",
+   "text": "编成一条垂在身侧的辫子",
+   "tied": true
+  },
+  {
+   "id": "twin",
+   "name": "双马尾",
+   "text": "扎成双马尾",
+   "tied": true
+  },
+  {
+   "id": "lowtail",
+   "name": "低马尾",
+   "text": "束成低马尾",
+   "tied": true
+  },
+  {
+   "id": "hightail",
+   "name": "高马尾",
+   "text": "束成高马尾",
+   "tied": true
+  },
+  {
+   "id": "bun",
+   "name": "盘发",
+   "text": "盘成发髻",
+   "tied": true
+  },
+  {
+   "id": "halfup",
+   "name": "半扎",
+   "text": "上半部分半扎起来",
+   "tied": true
+  }
+ ],
+ "bangs": [
+  {
+   "id": "full",
+   "name": "齐刘海",
+   "text": "厚实的齐刘海，平齐在眉毛上方"
+  },
+  {
+   "id": "wispy",
+   "name": "碎刘海",
+   "text": "轻薄的碎刘海，能隐约看见额头"
+  },
+  {
+   "id": "side",
+   "name": "斜分",
+   "text": "斜向一侧的斜刘海"
+  },
+  {
+   "id": "center",
+   "name": "中分",
+   "text": "中分向两侧分开的长刘海"
+  },
+  {
+   "id": "none",
+   "name": "无刘海",
+   "text": "额头完全露出，没有刘海"
+  }
+ ],
+ "eyeColors": [
+  {
+   "id": "emerald",
+   "name": "翠绿",
+   "text": "翠绿色"
+  },
+  {
+   "id": "jade",
+   "name": "碧绿",
+   "text": "碧绿色"
+  },
+  {
+   "id": "mint",
+   "name": "薄荷绿",
+   "text": "薄荷绿色"
+  },
+  {
+   "id": "amber",
+   "name": "金琥珀",
+   "text": "金琥珀色"
+  },
+  {
+   "id": "ambergold",
+   "name": "琥珀金",
+   "text": "琥珀金色"
+  },
+  {
+   "id": "goldyellow",
+   "name": "金黄",
+   "text": "金黄色"
+  },
+  {
+   "id": "honey",
+   "name": "蜜金",
+   "text": "蜜金色"
+  },
+  {
+   "id": "purple",
+   "name": "紫",
+   "text": "紫色"
+  },
+  {
+   "id": "violet",
+   "name": "紫罗兰",
+   "text": "紫罗兰色"
+  },
+  {
+   "id": "palepurple",
+   "name": "淡紫",
+   "text": "淡紫色"
+  },
+  {
+   "id": "pinkpurple",
+   "name": "粉紫",
+   "text": "粉紫色"
+  },
+  {
+   "id": "crimson",
+   "name": "绯红",
+   "text": "绯红色"
+  },
+  {
+   "id": "rose",
+   "name": "玫红",
+   "text": "玫红色"
+  },
+  {
+   "id": "wine",
+   "name": "酒红",
+   "text": "酒红色"
+  },
+  {
+   "id": "blue",
+   "name": "蓝",
+   "text": "蓝色"
+  },
+  {
+   "id": "deepblue",
+   "name": "湛蓝",
+   "text": "湛蓝色"
+  },
+  {
+   "id": "lightblue",
+   "name": "浅蓝",
+   "text": "浅蓝色"
+  },
+  {
+   "id": "iceblue",
+   "name": "冰蓝",
+   "text": "冰蓝色"
+  },
+  {
+   "id": "seablue",
+   "name": "海蓝",
+   "text": "海蓝色"
+  },
+  {
+   "id": "greyblue",
+   "name": "灰蓝",
+   "text": "灰蓝色"
+  },
+  {
+   "id": "navy",
+   "name": "深蓝",
+   "text": "深蓝色"
+  },
+  {
+   "id": "grey",
+   "name": "灰",
+   "text": "灰色"
+  },
+  {
+   "id": "silvergrey",
+   "name": "银灰",
+   "text": "银灰色"
+  },
+  {
+   "id": "brown",
+   "name": "棕",
+   "text": "棕色"
+  },
+  {
+   "id": "deepbrown",
+   "name": "深棕",
+   "text": "深棕色"
+  },
+  {
+   "id": "redbrown",
+   "name": "红棕",
+   "text": "红棕色"
+  },
+  {
+   "id": "orange",
+   "name": "橙",
+   "text": "橙色"
+  },
+  {
+   "id": "gold",
+   "name": "金",
+   "text": "金色"
+  },
+  {
+   "id": "peachpink",
+   "name": "桃粉",
+   "text": "桃粉色"
+  },
+  {
+   "id": "black",
+   "name": "黑",
+   "text": "黑色"
+  },
+  {
+   "id": "hetero",
+   "name": "异色",
+   "text": "左右不同色的异色瞳（左蓝右金）"
+  }
+ ],
+ "faces": [
+  {
+   "id": "loli",
+   "name": "萝莉",
+   "text": "萝莉脸，脸型圆润偏短，脸颊饱满带婴儿肥，下巴短而小巧，眼睛大且位置偏低，五官集中在脸的下半部"
+  },
+  {
+   "id": "soft",
+   "name": "清秀",
+   "text": "脸型清秀，下巴略收，线条柔和"
+  },
+  {
+   "id": "round",
+   "name": "圆润",
+   "text": "脸型圆润，下巴短而柔和，脸颊带一点婴儿肥"
+  },
+  {
+   "id": "oval",
+   "name": "鹅蛋",
+   "text": "鹅蛋脸，额头饱满，下颌线柔和收束"
+  },
+  {
+   "id": "sharp",
+   "name": "锐利",
+   "text": "脸型偏锐，下巴尖，颧骨略微明显，下颌线条清楚"
+  },
+  {
+   "id": "long",
+   "name": "长脸",
+   "text": "脸型偏长，下颌线清晰，人中略长"
+  }
+ ],
+ "heightConstraint": {
+  "headCmMin": 20.8,
+  "headCmMax": 22.6
+ },
+ "cloths": [
+  {
+   "id": "sailor_suit",
+   "name": "水手服套装",
+   "text": "水手领上衣配百褶短裙的校服套装"
+  },
+  {
+   "id": "school_suit",
+   "name": "西装校服",
+   "text": "西装外套配衬衫与格纹百褶裙的校服"
+  },
+  {
+   "id": "lolita_sweet",
+   "name": "甜系洛丽塔",
+   "text": "甜系洛丽塔连衣裙，泡泡袖、多层荷叶边裙摆、胸口大蝴蝶结，配蕾丝发带"
+  },
+  {
+   "id": "lolita_classic",
+   "name": "古典洛丽塔",
+   "text": "古典洛丽塔连衣裙，高领长袖、A字及膝裙、边缘一圈蕾丝"
+  },
+  {
+   "id": "lolita_gothic",
+   "name": "哥特洛丽塔",
+   "text": "哥特洛丽塔连衣裙，深色束腰、层叠裙摆、胸前十字挂饰"
+  },
+  {
+   "id": "maid",
+   "name": "女仆装",
+   "text": "黑白色女仆装，短围裙、泡泡袖、荷叶边头饰"
+  },
+  {
+   "id": "military",
+   "name": "军装制服",
+   "text": "双排扣军装制服配短裙，肩章与腰带"
+  },
+  {
+   "id": "mage",
+   "name": "魔法师袍",
+   "text": "宽袖魔法师袍，兜帽垂在背后，腰间束带"
+  },
+  {
+   "id": "yukata",
+   "name": "和风浴衣",
+   "text": "和风浴衣，宽腰带，花纹素雅"
+  },
+  {
+   "id": "princess",
+   "name": "公主礼裙",
+   "text": "公主礼裙，束腰上身、蓬松大裙摆、肩部薄纱"
+  },
+  {
+   "id": "knight",
+   "name": "骑士轻甲",
+   "text": "轻便骑士装，皮甲胸片、短披风、护腕，金属扣件"
+  },
+  {
+   "id": "sport",
+   "name": "运动套装",
+   "text": "运动套装，短袖上衣配运动短裤，侧边条纹"
+  }
+ ],
+ "clothColors": [
+  {
+   "id": "creamBlue",
+   "name": "奶油白+浅蓝",
+   "text": "，主体奶油白，配浅蓝色点缀"
+  },
+  {
+   "id": "navyWhite",
+   "name": "藏青+白",
+   "text": "，主体藏青，配白色领口与袖口"
+  },
+  {
+   "id": "wineCream",
+   "name": "酒红+奶油",
+   "text": "，主体酒红，配奶油色花边"
+  },
+  {
+   "id": "mossBrown",
+   "name": "苔绿+棕",
+   "text": "，主体苔绿，配棕色皮革配件"
+  },
+  {
+   "id": "lavWhite",
+   "name": "薰衣草+白",
+   "text": "，主体薰衣草紫，配白色蕾丝边"
+  },
+  {
+   "id": "blackRed",
+   "name": "黑+暗红",
+   "text": "，主体黑色，配暗红色内衬"
+  },
+  {
+   "id": "creamGold",
+   "name": "米白+金",
+   "text": "，主体米白，配金色滚边"
+  },
+  {
+   "id": "skyWhite",
+   "name": "天蓝+白",
+   "text": "，主体天蓝，配纯白围裙"
+  }
+ ],
+ "details": [
+  {
+   "id": "plain",
+   "name": "素净",
+   "text": "细节简洁，不要繁复装饰"
+  },
+  {
+   "id": "lace",
+   "name": "蕾丝边",
+   "text": "领口和袖口带一点蕾丝边"
+  },
+  {
+   "id": "ribbon",
+   "name": "蝴蝶结",
+   "text": "胸口系一枚同色蝴蝶结"
+  },
+  {
+   "id": "embroid",
+   "name": "刺绣",
+   "text": "裙摆有一圈细刺绣纹样"
+  }
+ ],
+ "socks": [
+  {
+   "id": "none",
+   "name": "不穿袜",
+   "text": "不穿袜子，露出腿部皮肤"
+  },
+  {
+   "id": "ankle",
+   "name": "短袜",
+   "text": "短袜，只到脚踝上方"
+  },
+  {
+   "id": "midcalf",
+   "name": "中筒袜",
+   "text": "中筒袜，到小腿中部"
+  },
+  {
+   "id": "knee",
+   "name": "及膝袜",
+   "text": "及膝长袜，袜口到膝盖下方"
+  },
+  {
+   "id": "thighhigh",
+   "name": "大腿袜",
+   "text": "大腿袜，袜口到大腿中段"
+  },
+  {
+   "id": "tights",
+   "name": "连裤袜",
+   "text": "连裤袜，整条腿包住"
+  },
+  {
+   "id": "garter",
+   "name": "吊带袜",
+   "text": "吊带袜，袜口有一圈吊带"
+  },
+  {
+   "id": "bubble",
+   "name": "泡泡袜",
+   "text": "泡泡袜，袜筒松松地堆在小腿"
+  },
+  {
+   "id": "overknee",
+   "name": "过膝长袜",
+   "text": "过膝长袜，袜口在膝盖上方"
+  },
+  {
+   "id": "tabi",
+   "name": "足袋",
+   "text": "足袋袜，脚趾分开的传统袜，配木屐穿"
+  }
+ ],
+ "shoes": [
+  {
+   "id": "flats",
+   "name": "平底鞋",
+   "text": "平底单鞋，鞋头圆润"
+  },
+  {
+   "id": "mary",
+   "name": "玛丽珍",
+   "text": "玛丽珍鞋，脚背一条搭扣带"
+  },
+  {
+   "id": "loafer",
+   "name": "乐福鞋",
+   "text": "乐福鞋，鞋面有一枚金属扣"
+  },
+  {
+   "id": "oxford",
+   "name": "牛津鞋",
+   "text": "系带牛津皮鞋"
+  },
+  {
+   "id": "sneakers",
+   "name": "运动鞋",
+   "text": "系带运动鞋，鞋底略厚"
+  },
+  {
+   "id": "boots",
+   "name": "短靴",
+   "text": "短靴，靴筒到脚踝"
+  },
+  {
+   "id": "kneeboot",
+   "name": "长靴",
+   "text": "长靴，靴筒到小腿中部"
+  },
+  {
+   "id": "sandals",
+   "name": "凉鞋",
+   "text": "平底凉鞋，脚背几条横向带子"
+  },
+  {
+   "id": "strappy",
+   "name": "细带高跟凉鞋",
+   "text": "细带高跟凉鞋，脚背交叉细带，中等粗跟"
+  },
+  {
+   "id": "pumps",
+   "name": "高跟鞋",
+   "text": "细跟高跟鞋，鞋头略尖"
+  },
+  {
+   "id": "geta",
+   "name": "木屐",
+   "text": "传统木屐，木底带鼻绪"
+  }
+ ],
+ "ages": [
+  {
+   "age": 9,
+   "heightCm": 128,
+   "headCount": 5.8,
+   "headCm": 22.07,
+   "sizeWord": "娇小",
+   "ageWord": "小女孩",
+   "ageNegative": "不要画成少女或成年人，这是小学低年级的孩子",
+   "faceHint": "圆脸带婴儿肥，眼睛大"
+  },
+  {
+   "age": 10,
+   "heightCm": 133,
+   "headCount": 6.0,
+   "headCm": 22.17,
+   "sizeWord": "娇小",
+   "ageWord": "小女孩",
+   "ageNegative": "不要画成少女或成年人，这是小学的孩子",
+   "faceHint": "圆脸，脸颊饱满"
+  },
+  {
+   "age": 11,
+   "heightCm": 137,
+   "headCount": 6.2,
+   "headCm": 22.1,
+   "sizeWord": "娇小",
+   "ageWord": "女孩",
+   "ageNegative": "不要画成成年人",
+   "faceHint": "脸蛋圆润"
+  },
+  {
+   "age": 12,
+   "name": "12岁",
+   "heightCm": 140,
+   "headCount": 6.4,
+   "headCm": 21.88,
+   "faceHint": "稚气未脱，脸颊圆润",
+   "ageWord": "少女",
+   "sizeWord": "娇小",
+   "ageNegative": "不要画成成年女性，不要御姐感"
+  },
+  {
+   "age": 13,
+   "name": "13岁",
+   "heightCm": 145,
+   "headCount": 6.7,
+   "headCm": 21.64,
+   "faceHint": "略带稚气",
+   "ageWord": "少女",
+   "sizeWord": "娇小",
+   "ageNegative": "不要画成成年女性，不要御姐感"
+  },
+  {
+   "age": 14,
+   "name": "14岁",
+   "heightCm": 149,
+   "headCount": 7.0,
+   "headCm": 21.29,
+   "faceHint": "少女感",
+   "ageWord": "少女",
+   "sizeWord": "中等身材",
+   "ageNegative": "不要画成成年女性，不要御姐感"
+  },
+  {
+   "age": 15,
+   "name": "15岁",
+   "heightCm": 152,
+   "headCount": 7.1,
+   "headCm": 21.41,
+   "faceHint": "少女感",
+   "ageWord": "少女",
+   "sizeWord": "中等身材",
+   "ageNegative": "不要画成成年女性，不要御姐感"
+  },
+  {
+   "age": 16,
+   "name": "16岁",
+   "heightCm": 155,
+   "headCount": 7.2,
+   "headCm": 21.53,
+   "faceHint": "渐渐褪去稚气",
+   "ageWord": "少女",
+   "sizeWord": "修长",
+   "ageNegative": "不要画成幼童，不要幼态"
+  },
+  {
+   "age": 17,
+   "name": "17岁",
+   "heightCm": 158,
+   "headCount": 7.3,
+   "headCm": 21.64,
+   "faceHint": "五官舒展开",
+   "ageWord": "少女",
+   "sizeWord": "修长",
+   "ageNegative": "不要画成幼童，不要幼态"
+  },
+  {
+   "age": 18,
+   "name": "18岁",
+   "heightCm": 160,
+   "headCount": 7.36,
+   "headCm": 21.74,
+   "faceHint": "轮廓柔和成熟",
+   "ageWord": "年轻女性",
+   "sizeWord": "高挑",
+   "ageNegative": "不要画成幼童，不要幼态"
+  },
+  {
+   "age": 19,
+   "name": "19岁",
+   "heightCm": 162,
+   "headCount": 7.4,
+   "headCm": 21.89,
+   "faceHint": "轮廓柔和成熟",
+   "ageWord": "年轻女性",
+   "sizeWord": "高挑",
+   "ageNegative": "不要画成幼童，不要幼态"
+  },
+  {
+   "age": 20,
+   "name": "20岁",
+   "heightCm": 164,
+   "headCount": 7.45,
+   "headCm": 22.01,
+   "faceHint": "气质沉静",
+   "ageWord": "年轻女性",
+   "sizeWord": "高挑",
+   "ageNegative": "不要画成幼童，不要幼态"
+  }
+ ],
+ "backLengths": [
+  {
+   "id": "ear",
+   "name": "齐耳短发",
+   "short": "齐耳",
+   "text": "齐耳短发，发尾停在下颌上方，露出后颈"
+  },
+  {
+   "id": "chin",
+   "name": "齐下巴短发",
+   "short": "齐下巴",
+   "text": "齐下巴的短发，发尾刚好碰到下巴"
+  },
+  {
+   "id": "shoulder",
+   "name": "齐肩中发",
+   "short": "齐肩",
+   "text": "齐肩的中发，发尾搭在肩头"
+  },
+  {
+   "id": "cape",
+   "name": "披肩发",
+   "short": "披肩",
+   "text": "披肩发，发尾披过肩头、垂在上背，刚好盖住肩胛"
+  },
+  {
+   "id": "midback",
+   "name": "齐背长发",
+   "short": "背后",
+   "text": "齐背的长发，发尾垂到肩背中间"
+  },
+  {
+   "id": "waist",
+   "name": "及腰长发",
+   "short": "及腰",
+   "text": "及腰的长发，发尾垂到腰际"
+  },
+  {
+   "id": "hip",
+   "name": "及臀长发",
+   "short": "及臀",
+   "text": "及臀的长发，发尾垂到臀部上沿、盖住腰胯"
+  },
+  {
+   "id": "knee",
+   "name": "及膝长发",
+   "short": "及膝",
+   "text": "及膝的长发，发尾垂到膝盖上方"
+  },
+  {
+   "id": "ankle",
+   "name": "及踝超长发",
+   "short": "及踝",
+   "text": "及踝的超长发，发尾一直垂到脚踝"
+  },
+  {
+   "id": "floor",
+   "name": "拖地长发",
+   "short": "拖地",
+   "text": "拖地的长发，发尾垂过脚踝、一直铺到地面，发梢在地上拖出一小段"
+  }
+ ],
+ "braidStyles": [
+  {
+   "id": "none",
+   "name": "自然披散",
+   "text": "头发自然披散，不扎起"
+  },
+  {
+   "id": "twintail",
+   "name": "双马尾",
+   "text": "在两侧高处各扎一个马尾"
+  },
+  {
+   "id": "hightail",
+   "name": "高马尾",
+   "text": "在头顶偏后束一个高马尾"
+  },
+  {
+   "id": "lowtail",
+   "name": "低马尾",
+   "text": "在后颈处束一个低马尾"
+  },
+  {
+   "id": "twinbraid",
+   "name": "双麻花辫",
+   "text": "在两侧各编一条麻花辫"
+  },
+  {
+   "id": "sidebraid",
+   "name": "单侧麻花辫",
+   "text": "把头发拢到一侧编成一条麻花辫"
+  },
+  {
+   "id": "bun",
+   "name": "丸子头",
+   "text": "把全部头发在头顶盘成一个圆丸子"
+  },
+  {
+   "id": "halfup",
+   "name": "半扎发",
+   "text": "上半部分在脑后扎起，下半部分披散"
+  },
+  {
+   "id": "lefttail",
+   "name": "左马尾",
+   "text": "把头发全部拢到左侧，在左耳上方扎成一个高马尾，发尾从左侧垂下"
+  },
+  {
+   "id": "righttail",
+   "name": "右马尾",
+   "text": "把头发全部拢到右侧，在右耳上方扎成一个高马尾，发尾从右侧垂下"
+  }
+ ],
+ "sideLocks": [
+  {
+   "id": "none",
+   "name": "无鬓角",
+   "text": "两侧不留单独的鬓角发束"
+  },
+  {
+   "id": "short",
+   "name": "短鬓角",
+   "text": "耳前留一小束短鬓角，垂到脸颊"
+  },
+  {
+   "id": "long",
+   "name": "长鬓角",
+   "text": "耳前留一束长鬓角，一直垂到胸前"
+  },
+  {
+   "id": "curl",
+   "name": "卷鬓角",
+   "text": "耳前留一束卷曲的鬓角"
+  },
+  {
+   "id": "braid",
+   "name": "麻花辫鬓角",
+   "text": "两侧各留一缕长发，编成垂到下巴的小麻花辫"
+  }
+ ],
+ "hairEnds": [
+  {
+   "id": "straight",
+   "name": "拉直",
+   "text": "发尾拉直、顺贴垂落"
+  },
+  {
+   "id": "curl",
+   "name": "内扣卷",
+   "text": "发尾向内卷曲，发梢内扣"
+  },
+  {
+   "id": "spiral",
+   "name": "螺旋卷",
+   "text": "发尾做成螺旋卷，一缕缕卷成弹簧状"
+  },
+  {
+   "id": "wave",
+   "name": "大波浪",
+   "text": "发尾是大波浪，起伏柔和"
+  }
+ ],
+ "clothModes": [
+  {
+   "id": "set",
+   "name": "整件套装",
+   "text": "成套的预制服装"
+  },
+  {
+   "id": "split",
+   "name": "上下装",
+   "text": "上衣与下装分开搭配"
+  }
+ ],
+ "garmentColors": [
+  {
+   "id": "navy",
+   "name": "藏青",
+   "hex": "#2b3a55"
+  },
+  {
+   "id": "white",
+   "name": "白",
+   "hex": "#f6f3ea"
+  },
+  {
+   "id": "cream",
+   "name": "米白",
+   "hex": "#efe3c9"
+  },
+  {
+   "id": "black",
+   "name": "黑",
+   "hex": "#26262a"
+  },
+  {
+   "id": "grey",
+   "name": "灰",
+   "hex": "#8a8a90"
+  },
+  {
+   "id": "brown",
+   "name": "棕",
+   "hex": "#6b4a35"
+  },
+  {
+   "id": "camel",
+   "name": "驼",
+   "hex": "#b98a5e"
+  },
+  {
+   "id": "wine",
+   "name": "酒红",
+   "hex": "#6f2a37"
+  },
+  {
+   "id": "red",
+   "name": "正红",
+   "hex": "#c0383f"
+  },
+  {
+   "id": "pink",
+   "name": "粉",
+   "hex": "#e3a8b6"
+  },
+  {
+   "id": "lavender",
+   "name": "薰衣草紫",
+   "hex": "#b9a6d6"
+  },
+  {
+   "id": "blue",
+   "name": "蓝",
+   "hex": "#4a74b8"
+  },
+  {
+   "id": "lightblue",
+   "name": "浅蓝",
+   "hex": "#9dc3e6"
+  },
+  {
+   "id": "green",
+   "name": "绿",
+   "hex": "#4f8a5b"
+  },
+  {
+   "id": "sage",
+   "name": "灰绿",
+   "hex": "#9aab8e"
+  },
+  {
+   "id": "yellow",
+   "name": "黄",
+   "hex": "#e8c455"
+  },
+  {
+   "id": "orange",
+   "name": "橙",
+   "hex": "#dd8a4a"
+  },
+  {
+   "id": "purple",
+   "name": "紫",
+   "hex": "#7a4f9e"
+  },
+  {
+   "id": "teal",
+   "name": "青绿",
+   "hex": "#2f7f7a"
+  },
+  {
+   "id": "mint",
+   "name": "薄荷绿",
+   "hex": "#a8dcc4"
+  },
+  {
+   "id": "cyan",
+   "name": "青蓝",
+   "hex": "#6fc6d9"
+  },
+  {
+   "id": "sky",
+   "name": "天蓝",
+   "hex": "#a9d3ef"
+  },
+  {
+   "id": "cobalt",
+   "name": "钴蓝",
+   "hex": "#2f5fb0"
+  },
+  {
+   "id": "indigo",
+   "name": "靛蓝",
+   "hex": "#3b3f6e"
+  },
+  {
+   "id": "magenta",
+   "name": "品红",
+   "hex": "#c0457f"
+  },
+  {
+   "id": "fuchsia",
+   "name": "紫红",
+   "hex": "#a83c74"
+  },
+  {
+   "id": "coral",
+   "name": "珊瑚",
+   "hex": "#e9816b"
+  },
+  {
+   "id": "salmon",
+   "name": "鲑粉",
+   "hex": "#efb0a2"
+  },
+  {
+   "id": "peach",
+   "name": "蜜桃",
+   "hex": "#f2c6a8"
+  },
+  {
+   "id": "apricot",
+   "name": "杏",
+   "hex": "#e7b27a"
+  },
+  {
+   "id": "lemon",
+   "name": "柠檬",
+   "hex": "#f0e07a"
+  },
+  {
+   "id": "lime",
+   "name": "黄绿",
+   "hex": "#b6cf6a"
+  },
+  {
+   "id": "olive",
+   "name": "橄榄",
+   "hex": "#7b7a45"
+  },
+  {
+   "id": "forest",
+   "name": "墨绿",
+   "hex": "#33553f"
+  },
+  {
+   "id": "emerald",
+   "name": "祖母绿",
+   "hex": "#2e8b6f"
+  },
+  {
+   "id": "turquoise",
+   "name": "绿松石",
+   "hex": "#45b8b0"
+  },
+  {
+   "id": "aqua",
+   "name": "水蓝",
+   "hex": "#7fd4d8"
+  },
+  {
+   "id": "silver",
+   "name": "银",
+   "hex": "#c9ccd4"
+  },
+  {
+   "id": "gold",
+   "name": "金",
+   "hex": "#c9a24a"
+  },
+  {
+   "id": "rose",
+   "name": "玫瑰",
+   "hex": "#d98a9e"
+  },
+  {
+   "id": "maroon",
+   "name": "深酒红",
+   "hex": "#7b1f2b"
+  },
+  {
+   "id": "rust",
+   "name": "铁锈红",
+   "hex": "#a3452b"
+  },
+  {
+   "id": "terracotta",
+   "name": "陶土橙",
+   "hex": "#b96a4b"
+  },
+  {
+   "id": "khaki",
+   "name": "卡其",
+   "hex": "#b3a06a"
+  },
+  {
+   "id": "beige",
+   "name": "米色",
+   "hex": "#ddcfae"
+  },
+  {
+   "id": "ivory",
+   "name": "象牙白",
+   "hex": "#f2ead6"
+  },
+  {
+   "id": "charcoal",
+   "name": "炭灰",
+   "hex": "#3f4145"
+  },
+  {
+   "id": "slate",
+   "name": "石板蓝灰",
+   "hex": "#6a7b8c"
+  },
+  {
+   "id": "plum",
+   "name": "梅子紫",
+   "hex": "#6b2f52"
+  },
+  {
+   "id": "lilac",
+   "name": "丁香紫",
+   "hex": "#c8a8d8"
+  },
+  {
+   "id": "cerulean",
+   "name": "蔚蓝",
+   "hex": "#2f8fd0"
+  },
+  {
+   "id": "jade",
+   "name": "翡翠绿",
+   "hex": "#2f9e7a"
+  },
+  {
+   "id": "bronze",
+   "name": "古铜",
+   "hex": "#9a6b3f"
+  },
+  {
+   "id": "copper",
+   "name": "铜橙",
+   "hex": "#b56a3c"
+  },
+  {
+   "id": "pearl",
+   "name": "珍珠灰",
+   "hex": "#e8e2d8"
+  },
+  {
+   "id": "navy2",
+   "name": "藏青蓝",
+   "hex": "#1f2f4a"
+  }
+ ],
+ "clothTops": [
+  {
+   "id": "tshirt",
+   "name": "T恤",
+   "text": "圆领T恤，版型略宽松"
+  },
+  {
+   "id": "crew",
+   "name": "圆领衫",
+   "text": "圆领套头衫，领口窄边"
+  },
+  {
+   "id": "polo",
+   "name": "POLO衫",
+   "text": "POLO领短袖衫，前襟两三粒扣"
+  },
+  {
+   "id": "shirt",
+   "name": "翻领衬衫",
+   "text": "翻领衬衫，胸前一个小口袋"
+  },
+  {
+   "id": "standcollar",
+   "name": "立领衬衫",
+   "text": "立领衬衫，前襟一排小纽扣"
+  },
+  {
+   "id": "blouse",
+   "name": "泡泡袖衬衫",
+   "text": "蓬松泡泡袖的薄棉衬衫，领口系细缎带"
+  },
+  {
+   "id": "sailor",
+   "name": "水手服上衣",
+   "text": "水手领上衣，领口有白色滚边"
+  },
+  {
+   "id": "knit",
+   "name": "针织衫",
+   "text": "细针织圆领上衣，贴身柔软"
+  },
+  {
+   "id": "cardigan",
+   "name": "开衫",
+   "text": "薄针织开衫，前襟敞开"
+  },
+  {
+   "id": "hoodie",
+   "name": "连帽卫衣",
+   "text": "宽松连帽卫衣，帽子垂在背后，正面一个袋鼠口袋"
+  },
+  {
+   "id": "sweater",
+   "name": "毛衣",
+   "text": "厚针织毛衣，罗纹下摆"
+  },
+  {
+   "id": "tunic",
+   "name": "束腰上衣",
+   "text": "束腰上衣，腰部收紧，下摆微张"
+  },
+  {
+   "id": "cami",
+   "name": "吊带背心",
+   "text": "细肩带吊带背心，领口平直"
+  },
+  {
+   "id": "offshoulder",
+   "name": "露肩衫",
+   "text": "露肩上衣，领口横向一字"
+  },
+  {
+   "id": "tube",
+   "name": "抹胸",
+   "text": "抹胸上衣，胸口平直无肩带"
+  },
+  {
+   "id": "backtie",
+   "name": "背带衫",
+   "text": "背带式上衣，两根宽背带"
+  },
+  {
+   "id": "crop",
+   "name": "露脐短上衣",
+   "text": "露脐短上衣，下摆到肋骨"
+  },
+  {
+   "id": "sheer",
+   "name": "薄纱罩衫",
+   "text": "半透明薄纱罩衫，宽松垂坠"
+  },
+  {
+   "id": "capelet",
+   "name": "披肩式上衣",
+   "text": "短披肩式上衣，盖住肩膀"
+  },
+  {
+   "id": "vest",
+   "name": "马甲背心",
+   "text": "修身马甲背心，前襟几粒扣"
+  }
+ ],
+ "clothBottoms": [
+  {
+   "id": "pleated",
+   "name": "百褶裙",
+   "text": "打褶百褶裙，褶子规整",
+   "skirt": true
+  },
+  {
+   "id": "aline",
+   "name": "A字裙",
+   "text": "A字半身裙，裙摆微微展开",
+   "skirt": true
+  },
+  {
+   "id": "straight",
+   "name": "直筒裙",
+   "text": "直筒半身裙，线条利落",
+   "skirt": true
+  },
+  {
+   "id": "pencil",
+   "name": "包臀裙",
+   "text": "包臀半身裙，贴合腰臀",
+   "skirt": true
+  },
+  {
+   "id": "umbrella",
+   "name": "伞裙",
+   "text": "宽摆伞裙，转动时裙摆张开",
+   "skirt": true
+  },
+  {
+   "id": "tiered",
+   "name": "蛋糕裙",
+   "text": "三层蛋糕裙，层层荷叶边",
+   "skirt": true
+  },
+  {
+   "id": "tulle",
+   "name": "纱裙",
+   "text": "蓬松薄纱裙，多层纱叠出体积",
+   "skirt": true
+  },
+  {
+   "id": "fishtail",
+   "name": "鱼尾裙",
+   "text": "鱼尾裙，膝盖以下散开",
+   "skirt": true
+  },
+  {
+   "id": "asymmetric",
+   "name": "不规则半裙",
+   "text": "不规则下摆半裙，一侧长一侧短",
+   "skirt": true
+  },
+  {
+   "id": "overall",
+   "name": "背带裙",
+   "text": "背带裙，胸前两条背带",
+   "skirt": true
+  },
+  {
+   "id": "denimskirt",
+   "name": "牛仔短裙",
+   "text": "牛仔短裙，前襟一排扣",
+   "skirt": true
+  },
+  {
+   "id": "longpleat",
+   "name": "打褶长裙",
+   "text": "打褶长裙，裙摆到小腿",
+   "skirt": true
+  },
+  {
+   "id": "hotpants",
+   "name": "热裤",
+   "text": "紧身短裤，裤脚很短"
+  },
+  {
+   "id": "jeanshort",
+   "name": "牛仔短裤",
+   "text": "牛仔短裤，裤脚卷边"
+  },
+  {
+   "id": "sportshort",
+   "name": "运动短裤",
+   "text": "宽松运动短裤，侧边有条纹"
+  },
+  {
+   "id": "wide",
+   "name": "阔腿裤",
+   "text": "阔腿长裤，裤管宽松垂坠"
+  },
+  {
+   "id": "trousers",
+   "name": "直筒长裤",
+   "text": "直筒长裤，裤线笔直"
+  },
+  {
+   "id": "skinny",
+   "name": "铅笔裤",
+   "text": "铅笔裤，裤腿贴合"
+  },
+  {
+   "id": "bloomers",
+   "name": "灯笼裤",
+   "text": "灯笼裤，裤脚收紧蓬起"
+  },
+  {
+   "id": "overallshort",
+   "name": "背带短裤",
+   "text": "背带短裤，胸前两条背带"
+  }
+ ],
+ "sleeveLengths": [
+  {
+   "id": "sleeveless",
+   "name": "无袖",
+   "text": "没有袖子"
+  },
+  {
+   "id": "short",
+   "name": "短袖",
+   "text": "短袖"
+  },
+  {
+   "id": "threequarter",
+   "name": "七分袖",
+   "text": "七分袖"
+  },
+  {
+   "id": "long",
+   "name": "长袖",
+   "text": "长袖"
+  }
+ ],
+ "hemLengths": [
+  {
+   "id": "mini",
+   "name": "超短",
+   "text": "裙摆到大腿中段"
+  },
+  {
+   "id": "knee",
+   "name": "及膝",
+   "text": "裙摆刚好到膝盖"
+  },
+  {
+   "id": "belowknee",
+   "name": "过膝",
+   "text": "裙摆盖过膝盖"
+  },
+  {
+   "id": "midcalf",
+   "name": "小腿中部",
+   "text": "裙摆到小腿中部"
+  },
+  {
+   "id": "ankle",
+   "name": "及踝",
+   "text": "裙摆垂到脚踝"
+  }
+ ],
+ "outerwears": [
+  {
+   "id": "none",
+   "name": "不穿外套",
+   "text": ""
+  },
+  {
+   "id": "trench",
+   "name": "风衣",
+   "text": "翻领长风衣，腰带系在腰间"
+  },
+  {
+   "id": "denim",
+   "name": "牛仔外套",
+   "text": "牛仔外套，袖口卷起"
+  },
+  {
+   "id": "blazer",
+   "name": "西装外套",
+   "text": "西装外套，肩线挺括"
+  },
+  {
+   "id": "knitcardigan",
+   "name": "针织开衫",
+   "text": "长款针织开衫，前襟敞开"
+  },
+  {
+   "id": "leather",
+   "name": "皮夹克",
+   "text": "短款皮夹克，拉链到胸口"
+  },
+  {
+   "id": "capelet",
+   "name": "短披肩",
+   "text": "短披肩，只盖住肩膀和上臂"
+  },
+  {
+   "id": "cloak",
+   "name": "斗篷",
+   "text": "带兜帽的短斗篷，披在肩上"
+  },
+  {
+   "id": "hoodedcloak",
+   "name": "兜帽披风",
+   "text": "长及膝盖的兜帽披风"
+  },
+  {
+   "id": "robe",
+   "name": "魔法长袍",
+   "text": "宽袖魔法长袍，下摆及踝"
+  },
+  {
+   "id": "haori",
+   "name": "羽织",
+   "text": "和风羽织外套，前襟敞开"
+  },
+  {
+   "id": "kimonocoat",
+   "name": "和服外褂",
+   "text": "和服外褂，宽袖交领"
+  },
+  {
+   "id": "militarycoat",
+   "name": "军装外套",
+   "text": "双排扣军装外套，肩上有肩章"
+  },
+  {
+   "id": "sailorcoat",
+   "name": "水手外套",
+   "text": "水手领短外套，背后一片方领"
+  },
+  {
+   "id": "wool",
+   "name": "毛呢大衣",
+   "text": "毛呢大衣，长度及膝"
+  },
+  {
+   "id": "down",
+   "name": "羽绒服",
+   "text": "轻薄羽绒服，横向绗缝"
+  },
+  {
+   "id": "baseball",
+   "name": "棒球服",
+   "text": "棒球夹克，袖口有罗纹"
+  },
+  {
+   "id": "work",
+   "name": "工装外套",
+   "text": "工装外套，正面两个大口袋"
+  },
+  {
+   "id": "tweed",
+   "name": "小香风外套",
+   "text": "粗花呢小香风外套，无领圆领口"
+  },
+  {
+   "id": "apron",
+   "name": "围裙罩衣",
+   "text": "带蕾丝边的围裙罩衣，系在腰后"
+  },
+  {
+   "id": "sheer",
+   "name": "薄纱外披",
+   "text": "半透明薄纱外披，长度过肘"
+  }
+ ],
+ "hats": [
+  {
+   "id": "none",
+   "name": "不戴帽",
+   "text": ""
+  },
+  {
+   "id": "beret",
+   "name": "贝雷帽",
+   "text": "贝雷帽，斜戴在头顶"
+  },
+  {
+   "id": "straw",
+   "name": "草帽",
+   "text": "宽檐草帽，帽檐一圈缎带"
+  },
+  {
+   "id": "cap",
+   "name": "棒球帽",
+   "text": "棒球帽，帽檐朝前"
+  },
+  {
+   "id": "newsboy",
+   "name": "报童帽",
+   "text": "报童帽，帽顶圆鼓"
+  },
+  {
+   "id": "witch",
+   "name": "女巫帽",
+   "text": "尖顶女巫帽，帽檐宽大"
+  },
+  {
+   "id": "beanie",
+   "name": "毛线帽",
+   "text": "针织毛线帽，帽口翻边"
+  },
+  {
+   "id": "tophat",
+   "name": "礼帽",
+   "text": "小礼帽，帽筒略高"
+  },
+  {
+   "id": "catear",
+   "name": "猫耳帽",
+   "text": "带猫耳的软帽"
+  },
+  {
+   "id": "rabbitear",
+   "name": "兔耳帽",
+   "text": "带兔耳的软帽，两只长耳朵竖起"
+  },
+  {
+   "id": "nurse",
+   "name": "护士帽",
+   "text": "白色护士帽，别在头顶"
+  },
+  {
+   "id": "maidcap",
+   "name": "女仆头饰",
+   "text": "白色荷叶边女仆头饰，戴在头顶"
+  },
+  {
+   "id": "sunhat",
+   "name": "宽檐遮阳帽",
+   "text": "宽檐遮阳帽，帽檐下垂"
+  }
+ ],
+ "headwears": [
+  {
+   "id": "none",
+   "name": "不戴头饰",
+   "text": ""
+  },
+  {
+   "id": "bow",
+   "name": "蝴蝶结发卡",
+   "text": "蝴蝶结发卡，别在侧边"
+  },
+  {
+   "id": "crown",
+   "name": "小皇冠",
+   "text": "小皇冠，中央一颗宝石"
+  },
+  {
+   "id": "tiara",
+   "name": "公主冠",
+   "text": "公主冠，细巧的弧形冠冕"
+  },
+  {
+   "id": "ribbon",
+   "name": "发带",
+   "text": "缎带发带，绕过头顶"
+  },
+  {
+   "id": "clip",
+   "name": "一字夹",
+   "text": "一字夹，夹住一侧头发"
+  },
+  {
+   "id": "flower",
+   "name": "花朵发饰",
+   "text": "布艺小花发饰，别在耳边"
+  },
+  {
+   "id": "catear",
+   "name": "猫耳",
+   "text": "猫耳发饰，两只小耳朵"
+  },
+  {
+   "id": "rabbitear",
+   "name": "兔耳",
+   "text": "兔耳发饰，两只长耳朵"
+  },
+  {
+   "id": "maid",
+   "name": "女仆头饰",
+   "text": "白色荷叶边女仆头饰"
+  },
+  {
+   "id": "veil",
+   "name": "短面纱",
+   "text": "短面纱，罩住上半张脸"
+  },
+  {
+   "id": "hairpin",
+   "name": "发簪",
+   "text": "细长发簪，横插在发髻上"
+  },
+  {
+   "id": "star",
+   "name": "星星发夹",
+   "text": "小星星发夹，一排三颗"
+  }
+ ],
+ "sockColors": [
+  {
+   "id": "white",
+   "name": "白",
+   "hex": "#f7f4ec"
+  },
+  {
+   "id": "black",
+   "name": "黑",
+   "hex": "#26262a"
+  },
+  {
+   "id": "coffee",
+   "name": "咖啡棕",
+   "hex": "#6b4a35"
+  },
+  {
+   "id": "darkgrey",
+   "name": "深灰",
+   "hex": "#4a4a50"
+  },
+  {
+   "id": "navy",
+   "name": "藏青",
+   "hex": "#2b3a55"
+  },
+  {
+   "id": "beige",
+   "name": "米",
+   "hex": "#d9c8a9"
+  },
+  {
+   "id": "sky",
+   "name": "天蓝",
+   "hex": "#a9d3ef"
+  },
+  {
+   "id": "mint",
+   "name": "薄荷绿",
+   "hex": "#a8dcc4"
+  },
+  {
+   "id": "lavender",
+   "name": "薰衣草紫",
+   "hex": "#b9a6d6"
+  },
+  {
+   "id": "pink",
+   "name": "粉",
+   "hex": "#e3a8b6"
+  },
+  {
+   "id": "wine",
+   "name": "酒红",
+   "hex": "#6f2a37"
+  },
+  {
+   "id": "olive",
+   "name": "橄榄",
+   "hex": "#7b7a45"
+  },
+  {
+   "id": "mustard",
+   "name": "芥末黄",
+   "hex": "#c9a24a"
+  },
+  {
+   "id": "teal",
+   "name": "青绿",
+   "hex": "#2f7f7a"
+  },
+  {
+   "id": "grey",
+   "name": "灰",
+   "hex": "#8a8a90"
+  },
+  {
+   "id": "red",
+   "name": "正红",
+   "hex": "#c0383f"
+  }
+ ],
+ "shoeColors": [
+  {
+   "id": "black",
+   "name": "黑",
+   "hex": "#26262a"
+  },
+  {
+   "id": "white",
+   "name": "白",
+   "hex": "#f6f3ea"
+  },
+  {
+   "id": "brown",
+   "name": "棕",
+   "hex": "#6b4a35"
+  },
+  {
+   "id": "tan",
+   "name": "驼",
+   "hex": "#b98a5e"
+  },
+  {
+   "id": "navy",
+   "name": "藏青",
+   "hex": "#2b3a55"
+  },
+  {
+   "id": "wine",
+   "name": "酒红",
+   "hex": "#6f2a37"
+  },
+  {
+   "id": "grey",
+   "name": "灰",
+   "hex": "#8a8a90"
+  },
+  {
+   "id": "pink",
+   "name": "粉",
+   "hex": "#e3a8b6"
+  },
+  {
+   "id": "cream",
+   "name": "米白",
+   "hex": "#efe3c9"
+  },
+  {
+   "id": "coffee",
+   "name": "深棕",
+   "hex": "#4a3324"
+  },
+  {
+   "id": "red",
+   "name": "正红",
+   "hex": "#c0383f"
+  },
+  {
+   "id": "sky",
+   "name": "天蓝",
+   "hex": "#a9d3ef"
+  },
+  {
+   "id": "mint",
+   "name": "薄荷绿",
+   "hex": "#a8dcc4"
+  },
+  {
+   "id": "lavender",
+   "name": "薰衣草紫",
+   "hex": "#b9a6d6"
+  },
+  {
+   "id": "mustard",
+   "name": "芥末黄",
+   "hex": "#c9a24a"
+  },
+  {
+   "id": "olive",
+   "name": "橄榄",
+   "hex": "#7b7a45"
+  },
+  {
+   "id": "teal",
+   "name": "青绿",
+   "hex": "#2f7f7a"
+  },
+  {
+   "id": "cobalt",
+   "name": "钴蓝",
+   "hex": "#2f5fb0"
+  },
+  {
+   "id": "silver",
+   "name": "银",
+   "hex": "#c9ccd4"
+  },
+  {
+   "id": "gold",
+   "name": "金",
+   "hex": "#c9a24a"
+  }
+ ],
+ "clothDecorations": [
+  {
+   "id": "lace",
+   "name": "蕾丝边",
+   "text": "衣摆和袖口有一圈蕾丝边"
+  },
+  {
+   "id": "embroidery",
+   "name": "刺绣花纹",
+   "text": "胸前有细密的刺绣花纹"
+  },
+  {
+   "id": "ruffle",
+   "name": "荷叶边",
+   "text": "领口与裙摆有层叠荷叶边"
+  },
+  {
+   "id": "ribbontrim",
+   "name": "缎带滚边",
+   "text": "领口袖口有一道缎带滚边"
+  },
+  {
+   "id": "printfloral",
+   "name": "印花·花卉",
+   "text": "布料上有小朵花卉印花"
+  },
+  {
+   "id": "printdot",
+   "name": "印花·圆点",
+   "text": "布料上散布圆点印花"
+  },
+  {
+   "id": "printstar",
+   "name": "印花·星星",
+   "text": "布料上有小星星印花"
+  },
+  {
+   "id": "printgeo",
+   "name": "印花·几何",
+   "text": "布料上有几何图形印花"
+  },
+  {
+   "id": "stripev",
+   "name": "竖条纹",
+   "text": "布料是竖条纹"
+  },
+  {
+   "id": "stripeh",
+   "name": "横条纹",
+   "text": "布料是横条纹"
+  },
+  {
+   "id": "plaid",
+   "name": "格纹",
+   "text": "布料是细格纹"
+  },
+  {
+   "id": "sequin",
+   "name": "亮片",
+   "text": "局部有闪烁的亮片装饰"
+  }
+ ],
+ "poses": [
+  {
+   "id": "stand",
+   "name": "站姿·双手垂放",
+   "text": "完全正脸面对镜头，脖子不歪，双臂自然垂在身体两侧，双脚平行站立"
+  },
+  {
+   "id": "handsback",
+   "name": "双手背后",
+   "text": "正脸面对镜头，双手轻背在身后，肩膀放松，双脚并拢站立"
+  },
+  {
+   "id": "handsfront",
+   "name": "双手交握身前",
+   "text": "正脸面对镜头，双手在身前轻轻交握，小臂自然垂下，双脚平行站立"
+  },
+  {
+   "id": "touchhair",
+   "name": "一手扶发",
+   "text": "正脸面对镜头，一只手抬起到耳边轻扶头发，另一只手垂在身侧"
+  },
+  {
+   "id": "handhip",
+   "name": "一手插腰",
+   "text": "正脸面对镜头，一只手叉在腰侧，另一只手垂在身侧，重心略偏一侧"
+  },
+  {
+   "id": "lookback",
+   "name": "侧身回眸",
+   "text": "身体侧转约四十五度，回头看镜头，头发随转身轻微飘动"
+  },
+  {
+   "id": "skirt",
+   "name": "轻提裙摆",
+   "text": "正脸面对镜头，双手轻捏裙摆两侧微微提起，脚尖并拢"
+  },
+  {
+   "id": "step",
+   "name": "向前迈一步",
+   "text": "正面向着镜头轻轻迈出一步，双臂自然摆动，像在走路"
+  },
+  {
+   "id": "sit",
+   "name": "坐姿·并腿",
+   "text": "端坐在椅子边缘，双腿并拢斜放，双手交握放在膝上"
+  },
+  {
+   "id": "cupping",
+   "name": "双手捧脸",
+   "text": "正脸面对镜头，双手轻轻捧在脸颊两侧，微微歪头"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "none",
+   "name": "默认立绘（纯白背景）",
+   "text": ""
+  },
+  {
+   "id": "classroom",
+   "name": "教室",
+   "text": "教室窗边的木地板上，身后是课桌与洒进阳光的窗户"
+  },
+  {
+   "id": "fountain",
+   "name": "喷泉广场",
+   "text": "欧式石砌喷泉广场，身后有喷泉水池与远处建筑"
+  },
+  {
+   "id": "night",
+   "name": "夜晚星空",
+   "text": "夜晚的草原，身后是漫天星空与银河，淡淡月光"
+  },
+  {
+   "id": "beach",
+   "name": "海边",
+   "text": "海边沙滩，身后是浅浪与海平线，海风吹起头发"
+  },
+  {
+   "id": "lighthouse",
+   "name": "灯塔",
+   "text": "海边礁石上的灯塔，身后是海面和远处的灯塔光束"
+  },
+  {
+   "id": "garden",
+   "name": "花园",
+   "text": "欧式花园，身后是花丛与拱门，柔和阳光"
+  }
+ ],
+ "atmospheres": [
+  {
+   "id": "none",
+   "name": "无",
+   "text": ""
+  },
+  {
+   "id": "sunbeams",
+   "name": "阳光束",
+   "text": "有清晰的阳光束从侧面洒下"
+  },
+  {
+   "id": "petals",
+   "name": "花瓣飘落",
+   "text": "空中飘着少量花瓣"
+  },
+  {
+   "id": "fireflies",
+   "name": "萤火光点",
+   "text": "空气中漂浮着暖色萤火光点"
+  },
+  {
+   "id": "rain",
+   "name": "细雨",
+   "text": "下着细雨，空气湿润"
+  },
+  {
+   "id": "snow",
+   "name": "飘雪",
+   "text": "空中飘着细雪"
+  },
+  {
+   "id": "wind",
+   "name": "微风",
+   "text": "微风轻轻吹动衣角和头发"
+  }
+ ],
+ "styles": [
+  {
+   "id": "anime",
+   "name": "二次元原画",
+   "text": "干净的日系动漫风格，清晰线稿描边，赛璐璐上色配柔和阴影，眼睛大而有神、虹膜渐变带高光，头发以成束发绺表现层次，不要水彩、不要绘本感、不要厚涂、不要写实"
+  },
+  {
+   "id": "watercolor",
+   "name": "水彩",
+   "text": "轻薄水彩插画，淡淡晕染过渡，边缘柔和，很轻的单层阴影，颜色清透，不要厚重肌理、不要水渍斑点、不要纸张颗粒、不要斑驳色块、不要厚涂立体光影"
+  },
+  {
+   "id": "oil",
+   "name": "油画",
+   "text": "古典油画质感，可见的厚涂笔触与颜料层次，柔和过渡，不要照片写实、不要扁平色块"
+  },
+  {
+   "id": "coloredpencil",
+   "name": "彩铅",
+   "text": "细腻彩铅手绘，纸面颗粒质感，淡彩叠色，线条轻盈，不要数码平涂感、不要厚涂"
+  },
+  {
+   "id": "cinematic",
+   "name": "电影感",
+   "text": "电影级光影，浅景深，柔和逆光与胶片色调，人物清晰，不要写实照片、不要过曝"
+  },
+  {
+   "id": "realistic",
+   "name": "真实系",
+   "text": "写实风格，真实的人体比例与材质，皮肤质感细腻，自然光影，不要二次元大眼、不要夸张五官"
+  }
+ ]
+}
