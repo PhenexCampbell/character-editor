@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物模板编辑器</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <h1>人物模板编辑器</h1>
+    <div class="top-right"><span class="hint">左侧预览 · 右侧参数 · 参数可存为模板</span></div>
+  </div>
+  <div class="app">
+    <section class="preview">
+      <div class="stage">
+        <img id="result" alt="" hidden>
+        <div class="empty" id="empty">
+          <div class="empty-icon">👤</div>
+          <p class="emptytitle">还没有生成</p>
+          <p class="emptysub">右侧选好参数，点下面的「生成」</p>
+        </div>
+      </div>
+      <div class="actionbar preview-bar">
+        <button id="btnRandom" class="primary">随机一个</button>
+        <div class="genrow">
+          <select id="channel" title="出图渠道">
+            <option value="workbuddy">直连</option>
+            <option value="gateway">网关</option>
+            <option value="doubao">豆包</option>
+          </select>
+          <button id="btnGen" class="primary">生成（约 6.91 积分）</button>
+          <button id="btnSaveTpl" class="ghost">保存为模板</button>
+        </div>
+        <span id="costInfo" class="dim"></span>
+      </div>
+      <div class="gal-head gallery-head"><span>历史图</span><span id="galleryCount" class="dim"></span></div>
+      <div class="gallery-wrap"><div class="gallery" id="gallery"></div></div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-body">
+        <div class="tabs">
+          <button class="tab on" data-tab="age">年龄脸型</button>
+          <button class="tab" data-tab="hair">头发</button>
+          <button class="tab" data-tab="eyes">眼睛</button>
+          <button class="tab" data-tab="cloth">服装</button>
+          <button class="tab" data-tab="socks">袜鞋</button>
+          <button class="tab" data-tab="pose">姿势</button>
+          <button class="tab" data-tab="scene">场景</button>
+          <button class="tab" data-tab="style">画风</button>
+          <button class="tab" data-tab="prompt">提示词</button>
+          <button class="tab" data-tab="tpl">模板</button>
+          <button class="tab" data-tab="about">关于</button>
+        </div>
+        <div class="panes">
+
+          <div class="pane on" data-pane="age">
+            <div class="lbl">年龄</div>
+            <div class="agerow"><input id="age" type="range" min="9" max="20" step="1"></div>
+            <div class="ageval" id="ageval"></div>
+            <div class="lbl">脸型</div>
+            <div class="chips" id="faces"></div>
+          </div>
+
+          <div class="pane" data-pane="hair">
+            <div class="subtabs" id="hairSubtabs">
+              <button class="subtab on" data-sub="back">后发</button>
+              <button class="subtab" data-sub="braid">辫子</button>
+              <button class="subtab" data-sub="bangs">刘海</button>
+              <button class="subtab" data-sub="side">鬓角</button>
+              <button class="subtab" data-sub="ends">发尾</button>
+            </div>
+            <section class="hairpart on" data-part="back">
+              <div class="hair-preview" id="backPreview"></div>
+              <input id="backLen" type="range" min="0" max="9" step="1">
+              <div class="lenname" id="backLenName"></div>
+              <label class="check"><input type="checkbox" id="unifyHair"> 颜色统一（四个部位共用一套配色）</label>
+              <div class="group" data-colors="back"></div>
+            </section>
+            <section class="hairpart" data-part="braid">
+              <div class="lbl">辫子 / 扎法</div>
+              <div class="hairgrid" id="braidGrid"></div>
+              <div class="group" data-colors="braid"></div>
+            </section>
+            <section class="hairpart" data-part="bangs">
+              <div class="lbl">刘海</div>
+              <div class="hairgrid" id="bangsGrid"></div>
+              <div class="group" data-colors="bangs"></div>
+            </section>
+            <section class="hairpart" data-part="side">
+              <div class="lbl">鬓角</div>
+              <div class="hairgrid" id="sideGrid"></div>
+              <div class="group" data-colors="side"></div>
+            </section>
+            <section class="hairpart" data-part="ends">
+              <div class="lbl">发尾造型</div>
+              <div class="hairgrid" id="endsGrid"></div>
+              <div class="note">发尾沿用后发颜色</div>
+            </section>
+            <div id="hairGrids" hidden></div>
+          </div>
+
+          <div class="pane" data-pane="eyes">
+            <div class="lbl">眼睛</div>
+            <label class="check"><input type="checkbox" id="hetero"> 异色瞳（左右不同颜色）</label>
+            <div class="lbl"><b id="eyeLeftName"></b></div>
+            <div class="swatches" id="eyeLeftColors"></div>
+            <div id="eyeRightWrap" hidden>
+              <div class="lbl">右眼 · <b id="eyeRightName"></b></div>
+              <div class="swatches" id="eyeRightColors"></div>
+            </div>
+            <button id="btnHeteroPreset" class="ghost">常用异色：左蓝右金</button>
+            <div class="note" id="paneEyesFix">异色瞳时两只眼睛颜色明显不同，虹膜渐变与高光分别清晰。</div>
+          </div>
+
+          <div class="pane" data-pane="cloth">
+            <div class="chips" id="clothModes"></div>
+            <div class="subtabs" id="clothSubtabs">
+              <button class="subtab on" data-csub="set">套装</button>
+              <button class="subtab" data-csub="top">上衣</button>
+              <button class="subtab" data-csub="bottom">下装</button>
+              <button class="subtab" data-csub="outer">外套</button>
+              <button class="subtab" data-csub="hat">帽子</button>
+              <button class="subtab" data-csub="head">头饰</button>
+              <button class="subtab" data-csub="decor">装饰</button>
+            </div>
+            <section class="clothpart on" data-cpart="set">
+              <div class="lbl">整件套装</div>
+              <div class="chips" id="setGrid"></div>
+              <div class="group" data-gcolors="set"></div>
+            </section>
+            <section class="clothpart" data-cpart="top">
+              <div class="lbl">上衣</div>
+              <div class="chips" id="topGrid"></div>
+              <div class="lbl">袖长</div>
+              <div class="chips" id="sleeves"></div>
+              <div class="group" data-gcolors="top"></div>
+            </section>
+            <section class="clothpart" data-cpart="bottom">
+              <div class="lbl">下装</div>
+              <div class="chips" id="bottomGrid"></div>
+              <div class="lbl">裙 / 裤长</div>
+              <div class="chips" id="hems"></div>
+              <div class="group" data-gcolors="bottom"></div>
+            </section>
+            <section class="clothpart" data-cpart="outer">
+              <div class="lbl">外套</div>
+              <div class="chips" id="outerGrid"></div>
+              <div class="group" data-gcolors="outer"></div>
+            </section>
+            <section class="clothpart" data-cpart="hat">
+              <div class="lbl">帽子</div>
+              <div class="chips" id="hatGrid"></div>
+              <div class="group" data-gcolors="hat"></div>
+            </section>
+            <section class="clothpart" data-cpart="head">
+              <div class="lbl">头饰</div>
+              <div class="chips" id="headGrid"></div>
+              <div class="group" data-gcolors="head"></div>
+            </section>
+            <section class="clothpart" data-cpart="decor">
+              <div class="lbl">装饰（可多选，最多 2 个）</div>
+              <div class="chips" id="decorGrid"></div>
+              <div class="group" id="decorColors"></div>
+            </section>
+            <div class="note" id="splitNote" hidden>上下装模式：上衣、下装、外套分别选款与配色。</div>
+          </div>
+
+          <div class="pane" data-pane="socks">
+            <div class="subtabs" id="sockSubtabs">
+              <button class="subtab on" data-ssub="socks">袜子</button>
+              <button class="subtab" data-ssub="shoes">鞋子</button>
+            </div>
+            <section class="sspart on" data-spart="socks">
+              <div class="selrow"><span class="dim">类型</span><select id="socks"></select></div>
+              <div class="lbl">袜子颜色 · <b id="sockName"></b></div>
+              <div class="swatches" id="sockColors"></div>
+            </section>
+            <section class="sspart" data-spart="shoes">
+              <div class="selrow"><span class="dim">类型</span><select id="shoes"></select></div>
+              <div class="lbl">鞋子颜色 · <b id="shoeName"></b></div>
+              <div class="swatches" id="shoeColors"></div>
+            </section>
+          </div>
+
+          <div class="pane" data-pane="pose">
+            <div class="lbl">姿势</div>
+            <div class="chips" id="poseGrid"></div>
+            <div class="note">立绘默认站姿；回眸、迈步这类会改变构图。</div>
+          </div>
+
+          <div class="pane" data-pane="scene">
+            <div class="lbl">场景</div>
+            <div class="chips" id="sceneGrid"></div>
+            <div class="lbl">氛围（可多选）</div>
+            <div class="chips" id="atmosGrid"></div>
+          </div>
+
+          <div class="pane" data-pane="style">
+            <div class="lbl">画风</div>
+            <div class="chips" id="styleGrid"></div>
+            <div class="note">画风改的是整体渲染；水彩/油画/彩铅与二次元原画差异最大。</div>
+          </div>
+
+          <div class="pane" data-pane="prompt">
+            <div class="prompt-head"><span class="dim">提示词（只读）</span><button id="btnCopy" class="ghost">复制</button></div>
+            <textarea id="prompt" readonly spellcheck="false"></textarea>
+            <div class="note" id="promptHint"></div>
+          </div>
+
+          <div class="pane" data-pane="tpl">
+            <div class="selrow"><span class="dim">模板名</span><input id="tplName" type="text" placeholder="例如：灰白发 + 绿卫衣"></div>
+            <button id="btnSaveTpl2" class="primary">把当前参数保存为模板</button>
+            <div class="note">模板保存预览图、整套参数和提示词，可随时加载或删除。</div>
+            <div class="tplgrid" id="tplGrid"></div>
+          </div>
+
+          <div class="pane" data-pane="about">
+            <div class="about">
+              <div class="about-ver">人物模板编辑器 <b>v0.6</b></div>
+              <div class="note">数据版本 character-model：v3 · 端口 3211 · 2026-12-08</div>
+              <h3>更新记录</h3>
+              <ul class="changelog">
+                <li><b>v0.6 · 12-08</b> 出图渠道加「豆包 Seedream」（0 积分，网页额度）；历史图改单行滚动、可删除；脸型/发型一行 3 图；年龄页加身高示例图位；提示词框铺满整栏；新增「关于」页。</li>
+                <li><b>v0.5 · 12-08</b> 服装扩充到上衣 20 / 下装 20 / 外套 20 / 帽子 12 / 头饰 12 / 套装 12；配色 40 色；新增装饰 12 种（可多选、双色）；袜子 9 种、鞋 10 种且各有配色；模板保存/加载/删除。</li>
+                <li><b>v0.4 · 12-08</b> 全部发型预览统一规格重画（14 岁、萝莉脸、棕发、白裙、光脚、无配饰）；发型缩略图一行 3 个。</li>
+                <li><b>v0.3 · 12-07</b> 头发改四部位独立（后发/刘海/辫子/鬓角）各自长度与配色，支持双色渐变；加发尾造型；脸型加预览图；衣服改子页签。</li>
+                <li><b>v0.2 · 12-07</b> 面板改页签式（页签在左、内容在右）；眼睛支持左右异色；年龄从 12 岁起；预览换真图。</li>
+                <li><b>v0.1 · 12-07</b> 首版：发色/发型/瞳色/脸型/年龄/服装/配色/袜鞋/种子 + 提示词实时生成 + 出图 + 历史图。</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script type="module" src="/app.js?v=21"></script>
+</body>
+</html>
