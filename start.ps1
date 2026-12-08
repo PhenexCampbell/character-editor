@@ -4,7 +4,7 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $here
 
 $node = $env:COTTAGE_NODE
-if (-not $node) { $node = 'C:\Users\Phenex\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe' }
+if (-not $node) { $node = 'node' }
 if (-not (Test-Path $node)) {
   Write-Host "[ERR] node not found: $node"
   exit 1
