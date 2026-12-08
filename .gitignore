@@ -1,0 +1,5 @@
+out/
+previews/
+node_modules/
+*.log
+_templates.json
