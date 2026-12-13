@@ -14,7 +14,7 @@ let MODEL = null, PAL = null;
 const state = {
   age: 12, face: 0, seed: null, sub: "back", csub: "set", ssub: "socks",
   pose: 0, scene: 0, atmos: [], style: 0, effects: [], ratio: 0, props: [],
-  camShot: 0, camAngle: 0,
+  camShot: 0, camAngle: 0, frameDir: 0,
   hair: {
     len: 2, braid: 0, bangs: 0, side: 0, ends: 0, unify: false,
     colors: {
@@ -261,8 +261,8 @@ function params() {
   const cloth = state.cloth;
   const p = {
     age: state.age,
-    heightCm: state.heightCm ?? (MODEL.ages.find((a) => a.age === state.age) ?? MODEL.ages[0]).heightCm,
-    headCount: state.headCount ?? (MODEL.ages.find((a) => a.age === state.age) ?? MODEL.ages[0]).headCount,
+    heightCm: (MODEL.ages.find((a) => a.age === state.age) ?? MODEL.ages[0]).heightCm,
+    headCount: (MODEL.ages.find((a) => a.age === state.age) ?? MODEL.ages[0]).headCount,
     face: MODEL.faces[state.face].id,
     hairBackLength: MODEL.backLengths[state.hair.len].id,
     hairBangs: L.bangs[state.hair.bangs].id,
@@ -314,6 +314,7 @@ function params() {
     ratio: MODEL.ratios[state.ratio].id,
     cameraShot: (MODEL.cameraShots[state.camShot] || MODEL.cameraShots[0]).id,
     cameraAngle: (MODEL.cameraAngles[state.camAngle] || MODEL.cameraAngles[0]).id,
+    frameDirection: (MODEL.frameDirections[state.frameDir] || MODEL.frameDirections[0]).id,
   };
   for (const part of HAIR_PARTS) {
     const c = state.hair.colors[part];
@@ -399,8 +400,9 @@ function adopt(c, seed) {
   state.ratio = c.ratio ? idxOf(MODEL.ratios, c.ratio) : 0;
   state.camShot = c.cameraShot ? idxOf(MODEL.cameraShots, c.cameraShot) : 0;
   state.camAngle = c.cameraAngle ? idxOf(MODEL.cameraAngles, c.cameraAngle) : 0;
-  state.heightCm = c.heightCm;
-  state.headCount = c.headCount;
+  state.frameDir = c.frameDirection ? idxOf(MODEL.frameDirections, c.frameDirection) : 0;
+  state.heightCm = (MODEL.ages.find((a) => a.age === state.age) ?? MODEL.ages[0]).heightCm;
+  state.headCount = (MODEL.ages.find((a) => a.age === state.age) ?? MODEL.ages[0]).headCount;
   renderAll();
 }
 
@@ -533,6 +535,15 @@ function buildView() {
     const b = e.target.closest("[data-angle]"); if (!b) return;
     state.camAngle = Number(b.dataset.angle); buildView(); updatePrompt();
   };
+  // 画面主方向：人物身体在画面中朝哪个方向（不指定=不加任何提示词）
+  const fd = $("#frameDirGrid");
+  if (fd) {
+    chipRow(fd, MODEL.frameDirections, state.frameDir, "data-fdir");
+    fd.onclick = (e) => {
+      const b = e.target.closest("[data-fdir]"); if (!b) return;
+      state.frameDir = Number(b.dataset.fdir); buildView(); updatePrompt();
+    };
+  }
   const cf = $("#camHint");
   if (cf) {
     const s = MODEL.cameraShots[state.camShot] || MODEL.cameraShots[0];
@@ -623,7 +634,13 @@ function applyTpl(id) {
   const t = templates.find((x) => x.id === id);
   if (!t) return;
   adopt(t.params, t.params.seed ?? null);
-  if (t.prompt) $("#prompt").value = t.prompt;
+  if (t.prompt) {
+    // 加载模板时应显示"保存时的那份提示词"：先自增 seq 作废 adopt() 触发的异步 updatePrompt，
+    // 否则它稍后返回会把这里恢复的提示词覆盖成"按当前规则重新生成"的版本。
+    promptSeq++;
+    $("#prompt").value = t.prompt;
+    $("#promptHint").textContent = "已载入模板保存的提示词";
+  }
   if (t.preview) showImage(t.preview, t.id);
   STATUS("已加载模板：" + t.name);
 }
