@@ -4,23 +4,20 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath, pathToFileURL } from "node:url";
-// WorkBuddy 客户端模块由插件提供，路径可用 WORKBUDDY_CLIENT_LIB 覆盖；缺省时只有 gateway/doubao 通道可用
-const WB_CLIENT_LIB = process.env.WORKBUDDY_CLIENT_LIB || "C:/Users/Phenex/.dsh/profiles/desktop/node_modules/dsh-connect-workbuddy/lib/host-heartbeat-rywAETQM.js";
-let WorkBuddyUpstreamClient = null;
-try { ({ rt: WorkBuddyUpstreamClient } = await import(pathToFileURL(WB_CLIENT_LIB).href)); } catch {}
-import { buildPrompt, randomCharacter, checkOne, MODEL } from "./lib/build-character.mjs";
+import { fileURLToPath } from "node:url";
+import { rt as WorkBuddyUpstreamClient } from "file:///C:/Users/Phenex/.dsh/profiles/desktop/node_modules/dsh-connect-workbuddy/lib/host-heartbeat-rywAETQM.js";
+import { buildPrompt, randomCharacter, checkOne, MODEL } from "../build-character.mjs";
 import { ensureImageMode } from "./doubao-cdp.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = HERE;
+const ROOT = path.resolve(HERE, "..");
 const OUT = path.join(HERE, "out");
 const PREV = path.join(HERE, "previews");
-const PY = process.env.PYTHON || "python";
-const WM = path.join(HERE, "lib", "_wm_wb.py");
+const PY = "C:/Users/Phenex/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe";
+const WM = path.join(ROOT, "_wm_wb.py");
 
 // 立绘身高归一化：按年龄把人物缩放到固定像素高（纯白底立绘才做）
-const NORM = path.join(HERE, "lib", "_norm.py");
+const NORM = path.join(HERE, "_norm.py");
 const AGE_CM = { 9:128, 10:133, 11:137, 12:140, 13:145, 14:149, 15:152, 16:155, 17:158, 18:160, 19:162, 20:164 };
 // 画面比例：从模型里取像素尺寸（WorkBuddy alpha 上限 2560 / 4.19MP，这些都合法）
 function ratioSize(params) {
@@ -56,7 +53,7 @@ function normalizeOut(fin, params) {
   const r = spawnSync(PY, [NORM, fin, String(normHeightPx(params.age, h)), String(w), String(h)], { encoding: "utf8" });
   if (r.status !== 0) console.error("身高归一化失败:", (r.stderr || r.stdout || "").slice(0, 200));
 }
-const VAULT = process.env.WORKBUDDY_VAULT || "C:/Users/Phenex/.dsh/workbuddy-vault/cn";
+const VAULT = "C:/Users/Phenex/.dsh/workbuddy-vault/cn";
 const TPL = path.join(ROOT, "_templates.json");
 const PORT = Number(process.env.PORT ?? 3211);
 
@@ -92,9 +89,7 @@ function loadAccounts() {
 }
 
 let accounts = loadAccounts();
-const client = WorkBuddyUpstreamClient
-  ? new WorkBuddyUpstreamClient(undefined, {}, {})
-  : { generateImage: async () => { throw new Error("未配置 WorkBuddy 客户端模块（WORKBUDDY_CLIENT_LIB），请改用 channel=gateway 或 doubao"); } };
+const client = new WorkBuddyUpstreamClient(undefined, {}, {});
 
 // 「直连 WorkBuddy」只扣当前连接的账号，不在账号池里轮询换号。
 // 当前账号 = DSH 的 workbuddy 插件 /usage 路由返回的 accountId（即插件卡片上的「当前账号」）。
@@ -197,15 +192,38 @@ function doubaoPrompt(prompt) {
   return s + "\n" + DOUBAO_GO_SUFFIX;
 }
 
-// 插件当前哪些浏览器端口真的可达。取第一个可达的，让「页面归位」能对准同一个窗口。
+// 指定端口的优先级：环境变量 DOUBAO_PORT > 同目录 doubao-port.json {"port":9336} > 自动
+function doubaoPinPort() {
+  const envP = Number(process.env.DOUBAO_PORT || 0);
+  if (envP) return envP;
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(HERE, "doubao-port.json"), "utf8"));
+    const p = Number(j && (j.port ?? j));
+    if (p) return p;
+  } catch { /* 没配置 */ }
+  return 0;
+}
+
+// 选哪个账号出图：指定端口优先；否则跟着「最近用过的那个」走（= 面板上你刚切过去并出过图的号），不再死磕第一个可达的。
 async function doubaoPickPort(base) {
+  let list = [];
   try {
     const r = await fetch(base + DOUBAO_BASE_PATH + "/browser", { signal: AbortSignal.timeout(5000) });
     if (!r.ok) return 0;
     const j = await r.json().catch(() => null);
-    const hit = (j?.browsers || []).find((b) => b && b.reachable);
-    return hit ? Number(hit.port) || 0 : 0;
+    list = (j && j.browsers) || [];
   } catch { return 0; }
+  const pin = doubaoPinPort();
+  if (pin) {
+    const hit = list.find((b) => Number(b.port) === pin);
+    if (hit && hit.reachable) return pin;
+    console.log(`[doubao] 指定端口 ${pin} 当前没在跑，按需拉起它的 profile`);
+    return pin;
+  }
+  const reach = list.filter((b) => b && b.reachable);
+  if (!reach.length) return 0;
+  reach.sort((a, b) => (b.lastUsedAt || 0) - (a.lastUsedAt || 0));
+  return Number(reach[0].port) || 0;
 }
 
 // 调插件出图：插件内部按需拉起屏幕外 Edge（--window-position=-32000,-32000），不弹窗。
@@ -213,6 +231,7 @@ async function doubaoPickPort(base) {
 async function doubaoGenerate(prompt) {
   const base = await dshBase();
   const port = await doubaoPickPort(base);
+  if (port) console.log(`[doubao] 本次出图走端口 ${port}`);
   // 豆包会记住上一次对话的模式：漂到「视频生成」后，提示词会被当视频发出去，
   // 回「请先确认视频生成参数」然后永远等不到图 ⇒ 发请求前先把页面拉回图片模式。
   if (port) {
@@ -250,7 +269,7 @@ async function generateDoubao(params, prompt) {
 }
 
 const GATEWAY_BASE = process.env.WB_GATEWAY || "http://127.0.0.1:8787";
-const GATEWAY_KEY = process.env.WB_GATEWAY_KEY || "";
+const GATEWAY_KEY = process.env.WB_GATEWAY_KEY || "sk-wb-t2_HUh86r4n7i-6aj1cJs_LZNwZ7jbpL";
 async function generateGateway(params, prompt, size) {
   const body = { model: "hunyuan-image-alpha", prompt, size: size || "1024x1365", n: 1 };
   const r = await fetch(GATEWAY_BASE + "/v1/images/generations", {
@@ -377,6 +396,41 @@ async function generatePreview(prompt, key, size = "1024x1024", channel = "workb
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
   const p = decodeURIComponent(url.pathname);
+
+  /* 豆包出图用哪个账号端口：GET 看当前选择/可选列表，POST 钉住（port=0 取消钉住，改回自动）
+     豆包生图面板（另一个源 127.0.0.1:49378）会把「当前账号」同步过来，所以这里要放 CORS。 */
+  if (p === "/api/doubao-port") {
+    res.setHeader("access-control-allow-origin", "*");
+    res.setHeader("access-control-allow-methods", "GET, POST, OPTIONS");
+    res.setHeader("access-control-allow-headers", "content-type");
+    if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
+  }
+  if (p === "/api/doubao-port") {
+    if (req.method === "GET") {
+      const info = { ok: true, pinned: doubaoPinPort(), chosen: 0, browsers: [], error: null };
+      try {
+        const base = await dshBase();
+        const r = await fetch(base + DOUBAO_BASE_PATH + "/browser", { signal: AbortSignal.timeout(5000) });
+        const j = await r.json().catch(() => null);
+        info.browsers = ((j && j.browsers) || []).map((b) => ({ port: b.port, reachable: !!b.reachable, lastUsedAt: b.lastUsedAt || 0 }));
+        info.chosen = await doubaoPickPort(base);
+      } catch (e) { info.error = String(e?.message ?? e); }
+      return send(res, 200, JSON.stringify(info));
+    }
+    if (req.method === "POST") {
+      let body = {};
+      try { body = await readJsonBody(req); } catch { body = {}; }
+      const port = Number(body && body.port) || 0;
+      if (port && (port < 1024 || port > 65535)) return send(res, 400, JSON.stringify({ ok: false, error: "bad port" }));
+      const f = path.join(HERE, "doubao-port.json");
+      try {
+        if (port) fs.writeFileSync(f, JSON.stringify({ port }, null, 2), "utf8");
+        else { try { fs.unlinkSync(f); } catch { /* 本来就没有 */ } }
+      } catch (e) { return send(res, 500, JSON.stringify({ ok: false, error: String(e?.message ?? e) })); }
+      console.log(`[doubao] 钉住端口 → ${port || "自动"}`);
+      return send(res, 200, JSON.stringify({ ok: true, pinned: port }));
+    }
+  }
 
   if (p === "/api/model") {
     const M = JSON.parse(fs.readFileSync(path.join(ROOT, "character-model.json"), "utf8"));
