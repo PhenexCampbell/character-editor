@@ -1,10 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>人物模板编辑器</title>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=35">
 </head>
 <body>
 <div class="shell">
@@ -15,29 +14,32 @@
   <div class="app">
     <section class="preview">
       <div class="stage">
-        <img id="result" alt="" hidden>
+        <img id="result" alt="" hidden="">
         <div class="empty" id="empty">
           <div class="empty-icon">👤</div>
           <p class="emptytitle">还没有生成</p>
           <p class="emptysub">右侧选好参数，点下面的「生成」</p>
         </div>
       </div>
+      <div class="preview-info">
+        <span id="costInfo" class="cost-info"></span>
+      </div>
       <div class="actionbar preview-bar">
         <button id="btnRandom" class="primary">随机一个</button>
         <div class="genrow">
           <select id="channel" title="出图渠道">
-            <option value="workbuddy">直连</option>
-            <option value="gateway">网关</option>
-            <option value="doubao">豆包</option>
+            <option value="doubao" selected>豆包（插件 · 0 积分）</option>
+            <option value="gateway">WorkBuddy 网关</option>
+            <option value="workbuddy">WorkBuddy 直连</option>
           </select>
-          <button id="btnGen" class="primary">生成（约 6.91 积分）</button>
+          <label class="gencheck" title="出图后自动去掉右下角的水印"><input type="checkbox" id="noWm" checked> 去水印</label>
+          <button id="btnGen" class="primary">生成（豆包 · 0 积分）</button>
           <button id="btnSaveTpl" class="ghost">保存为模板</button>
         </div>
-        <span id="costInfo" class="dim"></span>
       </div>
-      <div class="gal-head gallery-head"><span>历史图</span><span id="galleryCount" class="dim"></span></div>
+      <div class="gal-head gallery-head"><span>历史图</span><span id="galleryCount" class="dim">317 张</span></div>
       <div class="gallery-wrap"><div class="gallery" id="gallery"></div></div>
-      <div class="status" id="status"></div>
+      <div class="status" id="status">就绪</div>
     </section>
 
     <section class="panel">
@@ -50,7 +52,7 @@
           <button class="tab" data-tab="socks">袜鞋</button>
           <button class="tab" data-tab="pose">姿势</button>
           <button class="tab" data-tab="scene">场景</button>
-          <button class="tab" data-tab="style">画风</button>
+          <button class="tab" data-tab="view">画面</button>
           <button class="tab" data-tab="prompt">提示词</button>
           <button class="tab" data-tab="tpl">模板</button>
           <button class="tab" data-tab="about">关于</button>
@@ -60,7 +62,7 @@
           <div class="pane on" data-pane="age">
             <div class="lbl">年龄</div>
             <div class="agerow"><input id="age" type="range" min="9" max="20" step="1"></div>
-            <div class="ageval" id="ageval"></div>
+            <div class="ageval" id="ageval">9 岁 · 128 cm · 5.8 头身</div>
             <div class="lbl">脸型</div>
             <div class="chips" id="faces"></div>
           </div>
@@ -74,54 +76,54 @@
               <button class="subtab" data-sub="ends">发尾</button>
             </div>
             <section class="hairpart on" data-part="back">
-              <div class="hair-preview" id="backPreview"></div>
+              <div class="hair-preview" id="backPreview" hidden=""></div>
               <input id="backLen" type="range" min="0" max="9" step="1">
-              <div class="lenname" id="backLenName"></div>
+              <div class="lenname" id="backLenName">当前：齐肩中发</div>
               <label class="check"><input type="checkbox" id="unifyHair"> 颜色统一（四个部位共用一套配色）</label>
-              <div class="group" data-colors="back"></div>
+              <div class="group" data-colors="back" data-part="back"></div>
             </section>
             <section class="hairpart" data-part="braid">
               <div class="lbl">辫子 / 扎法</div>
               <div class="hairgrid" id="braidGrid"></div>
-              <div class="group" data-colors="braid"></div>
+              <div class="group" data-colors="braid" data-part="braid"></div>
             </section>
             <section class="hairpart" data-part="bangs">
               <div class="lbl">刘海</div>
               <div class="hairgrid" id="bangsGrid"></div>
-              <div class="group" data-colors="bangs"></div>
+              <div class="group" data-colors="bangs" data-part="bangs"></div>
             </section>
             <section class="hairpart" data-part="side">
               <div class="lbl">鬓角</div>
               <div class="hairgrid" id="sideGrid"></div>
-              <div class="group" data-colors="side"></div>
+              <div class="group" data-colors="side" data-part="side"></div>
             </section>
             <section class="hairpart" data-part="ends">
               <div class="lbl">发尾造型</div>
               <div class="hairgrid" id="endsGrid"></div>
               <div class="note">发尾沿用后发颜色</div>
             </section>
-            <div id="hairGrids" hidden></div>
+            <div id="hairGrids" hidden=""></div>
           </div>
 
           <div class="pane" data-pane="eyes">
             <div class="lbl">眼睛</div>
             <label class="check"><input type="checkbox" id="hetero"> 异色瞳（左右不同颜色）</label>
-            <div class="lbl"><b id="eyeLeftName"></b></div>
+            <div class="lbl"><b id="eyeLeftName">湛蓝</b></div>
             <div class="swatches" id="eyeLeftColors"></div>
-            <div id="eyeRightWrap" hidden>
-              <div class="lbl">右眼 · <b id="eyeRightName"></b></div>
+            <div id="eyeRightWrap" hidden="">
+              <div class="lbl">右眼 · <b id="eyeRightName">金琥珀</b></div>
               <div class="swatches" id="eyeRightColors"></div>
             </div>
             <button id="btnHeteroPreset" class="ghost">常用异色：左蓝右金</button>
-            <div class="note" id="paneEyesFix">异色瞳时两只眼睛颜色明显不同，虹膜渐变与高光分别清晰。</div>
+            
           </div>
 
           <div class="pane" data-pane="cloth">
             <div class="chips" id="clothModes"></div>
             <div class="subtabs" id="clothSubtabs">
               <button class="subtab on" data-csub="set">套装</button>
-              <button class="subtab" data-csub="top">上衣</button>
-              <button class="subtab" data-csub="bottom">下装</button>
+              <button class="subtab" data-csub="top" hidden="" style="display: none;">上衣</button>
+              <button class="subtab" data-csub="bottom" hidden="" style="display: none;">下装</button>
               <button class="subtab" data-csub="outer">外套</button>
               <button class="subtab" data-csub="hat">帽子</button>
               <button class="subtab" data-csub="head">头饰</button>
@@ -130,43 +132,43 @@
             <section class="clothpart on" data-cpart="set">
               <div class="lbl">整件套装</div>
               <div class="chips" id="setGrid"></div>
-              <div class="group" data-gcolors="set"></div>
+              <div class="group" data-gcolors="set" data-gpart="set"></div>
             </section>
             <section class="clothpart" data-cpart="top">
               <div class="lbl">上衣</div>
               <div class="chips" id="topGrid"></div>
               <div class="lbl">袖长</div>
               <div class="chips" id="sleeves"></div>
-              <div class="group" data-gcolors="top"></div>
+              <div class="group" data-gcolors="top" data-gpart="top"></div>
             </section>
             <section class="clothpart" data-cpart="bottom">
               <div class="lbl">下装</div>
               <div class="chips" id="bottomGrid"></div>
               <div class="lbl">裙 / 裤长</div>
               <div class="chips" id="hems"></div>
-              <div class="group" data-gcolors="bottom"></div>
+              <div class="group" data-gcolors="bottom" data-gpart="bottom"></div>
             </section>
             <section class="clothpart" data-cpart="outer">
               <div class="lbl">外套</div>
               <div class="chips" id="outerGrid"></div>
-              <div class="group" data-gcolors="outer"></div>
+              <div class="group" data-gcolors="outer" data-gpart="outer"></div>
             </section>
             <section class="clothpart" data-cpart="hat">
               <div class="lbl">帽子</div>
               <div class="chips" id="hatGrid"></div>
-              <div class="group" data-gcolors="hat"></div>
+              <div class="group" data-gcolors="hat" data-gpart="hat"></div>
             </section>
             <section class="clothpart" data-cpart="head">
               <div class="lbl">头饰</div>
               <div class="chips" id="headGrid"></div>
-              <div class="group" data-gcolors="head"></div>
+              <div class="group" data-gcolors="head" data-gpart="head"></div>
             </section>
             <section class="clothpart" data-cpart="decor">
               <div class="lbl">装饰（可多选，最多 2 个）</div>
               <div class="chips" id="decorGrid"></div>
               <div class="group" id="decorColors"></div>
             </section>
-            <div class="note" id="splitNote" hidden>上下装模式：上衣、下装、外套分别选款与配色。</div>
+            <div class="note" id="splitNote" hidden="">上下装模式：上衣、下装、外套分别选款与配色。</div>
           </div>
 
           <div class="pane" data-pane="socks">
@@ -176,12 +178,17 @@
             </div>
             <section class="sspart on" data-spart="socks">
               <div class="selrow"><span class="dim">类型</span><select id="socks"></select></div>
-              <div class="lbl">袜子颜色 · <b id="sockName"></b></div>
+              <div class="lbl">袜子厚度 · <b id="sockThickName">普通</b></div>
+              <div class="slider-wrap" id="sockThickWrap">
+                <input type="range" id="sockThickRange" min="0" max="4" step="1">
+                <div class="slider-ticks" id="sockThickTicks"><span class="" data-socktick="0">超薄</span><span class="" data-socktick="1">薄款</span><span class="on" data-socktick="2">普通</span><span class="" data-socktick="3">中厚</span><span class="" data-socktick="4">厚款</span></div>
+              </div>
+              <div class="lbl">袜子颜色 · <b id="sockName">白 · 大腿袜</b></div>
               <div class="swatches" id="sockColors"></div>
             </section>
             <section class="sspart" data-spart="shoes">
               <div class="selrow"><span class="dim">类型</span><select id="shoes"></select></div>
-              <div class="lbl">鞋子颜色 · <b id="shoeName"></b></div>
+              <div class="lbl">鞋子颜色 · <b id="shoeName">深棕 · 乐福鞋</b></div>
               <div class="swatches" id="shoeColors"></div>
             </section>
           </div>
@@ -195,20 +202,32 @@
           <div class="pane" data-pane="scene">
             <div class="lbl">场景</div>
             <div class="chips" id="sceneGrid"></div>
+            <div class="lbl">互动道具（可多选）</div>
+            <div class="chips" id="propGrid"></div>
             <div class="lbl">氛围（可多选）</div>
             <div class="chips" id="atmosGrid"></div>
+            <div class="note">道具和场景是两回事：场景决定「在哪」，道具决定「身边/手里有什么」。选拿在手里的（书、手机、杯子）会同时改掉收尾里的「空手」。</div>
           </div>
 
-          <div class="pane" data-pane="style">
+          <div class="pane" data-pane="view">
+            <div class="lbl">视野距离（景别）<span class="dim2">· 决定画面里留多少全身</span></div>
+            <div class="chips" id="shotGrid"></div>
+            <div class="lbl">视角（机位角度）<span class="dim2">· 决定从哪个方向看</span></div>
+            <div class="chips" id="angleGrid"></div>
+            <div class="note" id="camHint">现在是默认的「全身 + 平视」，构图沿用原来的立绘取景。想让人物别撑满画面，把视野距离调到「远景」；想看侧脸/低角度，换下面的视角。改任一项后出图不再做身高归一化。</div>
+            <div class="lbl">画面比例</div>
+            <div class="chips" id="ratioGrid"></div>
             <div class="lbl">画风</div>
             <div class="chips" id="styleGrid"></div>
-            <div class="note">画风改的是整体渲染；水彩/油画/彩铅与二次元原画差异最大。</div>
+            <div class="lbl">画面效果（可多选）</div>
+            <div class="chips" id="effectGrid"></div>
+            <div class="note">比例决定画布长宽；选横版时构图会自动改成横构图，立绘建议用竖版。画面效果是整体光影/色调，叠加太多会互相打架。画风改的是整体渲染；水彩/油画/彩铅与二次元原画差异最大。</div>
           </div>
 
           <div class="pane" data-pane="prompt">
             <div class="prompt-head"><span class="dim">提示词（只读）</span><button id="btnCopy" class="ghost">复制</button></div>
             <textarea id="prompt" readonly spellcheck="false"></textarea>
-            <div class="note" id="promptHint"></div>
+            <div class="note" id="promptHint">参数自检通过</div>
           </div>
 
           <div class="pane" data-pane="tpl">
@@ -220,10 +239,25 @@
 
           <div class="pane" data-pane="about">
             <div class="about">
-              <div class="about-ver">人物模板编辑器 <b>v0.6</b></div>
-              <div class="note">数据版本 character-model：v3 · 端口 3211 · 2026-12-08</div>
+              <div class="about-ver">人物模板编辑器 <b>v0.20</b></div>
+              <div class="note">数据版本 character-model：v6 · 端口 3211 · 2026-12-13</div>
               <h3>更新记录</h3>
               <ul class="changelog">
+                <li><b>v0.20 · 12-13</b> 渠道说明从界面彻底移除（下拉框不再挂悬停说明），详细调用方式统一写进 <b>出图渠道说明.md</b>；第三个渠道正名 <b>WorkBuddy 网关</b>（它连的是本机 127.0.0.1:8787 的 workbuddy-gateway，也就是「网关」本身就是反代转 copilot.tencent.com 的那个服务，不是另有一个「反代」服务）；第三个渠道「直连」也简化为 <b>WorkBuddy 直连</b>。</li>
+                <li><b>v0.19 · 12-13</b> 去掉界面上常驻的渠道说明框；渠道依赖说明改成<b>鼠标悬停在下拉框上时显示</b>（title 提示），不占用版面。出图结果信息（如「豆包 Seedream · 尺寸 · 0 积分」）仍单独一行显示在按钮上方。</li>
+                <li><b>v0.18 · 12-13</b> 出图渠道的<b>说明文字挪到按钮上方单独一行</b>（原来挤在按钮行末尾），正文上下留出间距；渠道默认豆包，三渠道各带依赖说明。</li>
+                <li><b>v0.17 · 12-13</b> 出图渠道默认改成 <b>豆包</b>；三个渠道各加一行<b>依赖说明</b>（选哪个显示哪个）：豆包＝走 DSH 上的 <b>dsh-doubao-browser 插件</b>（0 积分，需 DSH 在跑、插件已加载并登录豆包，屏幕外 Edge、不弹窗）；网关＝走 <b>WorkBuddy 反代网关</b>（默认 127.0.0.1:8787，需网关在跑且 key 有效）；直连＝直接调 <b>WorkBuddy 账号池</b>（约 6.91 积分/张，需账号有余额）。下拉选项文案同步改成「豆包（插件 · 0 积分）/ 网关（WorkBuddy 反代）/ 直连（WorkBuddy 账号）」。</li>
+              <li><b>v0.16 · 12-13</b> 「袜子厚度」从三档改成<b>五档滑块拖动</b>：超薄 / 薄款 / 普通 / 中厚 / 厚款（默认普通）。透度递减：超薄很透 → 薄款比较透 → 普通微微透 → 中厚基本不透 → 厚款完全不透。<b>厚款重写为「平滑厚实裹腿、无织纹」，去掉原来的毛线/针织罗纹质感。</b></li>
+            <li><b>v0.15 · 12-13</b> 视角新增 <b>「顶视」</b>（正上方垂直俯拍 / 鸟瞰），镜头完全垂直朝下，人物平铺在地面上；原来的 <b>「俯视」保留不变</b>（那是斜上方俯拍）。实测躺卧姿态下顶视效果最标准（头顶、双肩、躯干、双脚从正上方铺开），站姿做正俯视模型容易画回正常视角（近物理上不好读，属正常）。</li>
+            <li><b>v0.14 · 12-13</b> 「画面」页签两组视角标签换成更直白的说法：<b>取景距离（景别）→ 视野距离（景别）</b>、<b>机位角度 → 视角（机位角度）</b>，并在每组标题后补一句「决定画面里留多少全身 / 决定从哪个方向看」。默认提示补上「想让人物别撑满画面就把视野距离调到远景」。实测四档取景（远景 / 半身 / 仰视 / 侧视）出图，画面构图确实按所选变化。</li>
+            <li><b>v0.13 · 12-13</b> 「服装 · 套装」新增「上衣 / 下装分开配色」：勾上后可分别给上衣和裙摆（或裤子）挑色，提示词会写明「上半身是X色、下半身是Y色，上下两部分颜色明显不同，不要整件同一个颜色」；两色选成同一个会报校验错误。</li>
+            <li><b>v0.12 · 12-13</b> 「袜鞋」页签新增「袜子厚度」三档（常规 / 薄款 / 厚款）：薄款写丝质贴身、透出肤色，厚款写针织罗纹、挺括不贴腿，实测出图腿部形态明显不同。鞋子新增首位「不穿鞋」：选它时提示词输出「光脚、只看到脚和脚趾，不要画任何鞋」，同时把鞋子配色和袜子相关的色板自动置灰；选「不穿袜」时袜子厚度与配色也一并置灰。</li>
+                <li><b>v0.11 · 12-13</b> 视角措辞二次调优（全部实测出图验证）：景别补「被裁掉的部位绝对不要画进来」的禁令，半身 / 胸像 / 特写真正切干净了；远景改成「身高只到画面五成」后真的变小（54~60%，原来 93% 等于没变）；仰视 / 俯视改写成「近大远小 + 地平线位置 + 绝对不要画成平视」后才真的出现俯仰透视。</li>
+                <li><b>v0.10 · 12-13</b> 「画面」页签新增视角控制：取景距离 6 档（全身 / 远景 / 七分身 / 半身 / 胸像 / 脸部特写）+ 机位角度 6 档（平视 / 仰视 / 俯视 / 侧视 / 斜侧 / 背影）；非「全身 + 平视」时不再做身高归一化，避免半身被拉成全身。原「画风」页签合并进「画面」页签。</li>
+                <li><b>v0.9 · 12-13</b> 名字长的按钮不再被省略号截断（「兔子坐（鸭子坐）」「默认立绘（纯白背景）」等），改成折成两行完整显示，同一行按钮仍然等高对齐。</li>
+                <li><b>v0.8 · 12-13</b> 横版/方版的构图词重写：不再写「全身占九成高」，改成「人物居中占八成高、背景铺满四边」，避免宽画布左右留白条；有场景时水印改「字形识别 + 局部修补」，不再整块刷白留疤。</li>
+                <li><b>v0.8 · 12-13</b> 生成按钮旁加「去水印」勾选框（默认勾上）：三条出图渠道（豆包 / 网关 / 直连）出图后都走一遍右下角水印检测，命中就反解掉，没命中不动原图。</li>
+                <li><b>v0.7 · 12-13</b> 姿势 10→20、场景 7→19、氛围 7→13；新增「画面」页签：画面比例 7 档（3:4 / 9:16 / 2:3 / 1:1 / 4:3 / 3:2 / 16:9）+ 画面效果 10 种可多选；出图尺寸按所选比例走。</li>
                 <li><b>v0.6 · 12-08</b> 出图渠道加「豆包 Seedream」（0 积分，网页额度）；历史图改单行滚动、可删除；脸型/发型一行 3 图；年龄页加身高示例图位；提示词框铺满整栏；新增「关于」页。</li>
                 <li><b>v0.5 · 12-08</b> 服装扩充到上衣 20 / 下装 20 / 外套 20 / 帽子 12 / 头饰 12 / 套装 12；配色 40 色；新增装饰 12 种（可多选、双色）；袜子 9 种、鞋 10 种且各有配色；模板保存/加载/删除。</li>
                 <li><b>v0.4 · 12-08</b> 全部发型预览统一规格重画（14 岁、萝莉脸、棕发、白裙、光脚、无配饰）；发型缩略图一行 3 个。</li>
@@ -239,6 +273,7 @@
     </section>
   </div>
 </div>
-<script type="module" src="/app.js?v=24"></script>
-</body>
-</html>
+<script type="module" src="/app.js?v=37"></script>
+
+
+</body></html>

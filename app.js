@@ -5,13 +5,16 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const idxOf = (list, id) => Math.max(0, list.findIndex((x) => x.id === id));
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 const nameOf = (list, id) => list.find((x) => x.id === id)?.name ?? "";
+// 套装上下装分色时用来避撞：取第一个跟给定 id 不同的颜色
+const firstGarmentColorBesides = (id) => MODEL.garmentColors.find((x) => x.id !== id)?.id ?? id;
 const PV = "?v=4";
 
 let MODEL = null, PAL = null;
 
 const state = {
   age: 12, face: 0, seed: null, sub: "back", csub: "set", ssub: "socks",
-  pose: 0, scene: 0, atmos: [], style: 0,
+  pose: 0, scene: 0, atmos: [], style: 0, effects: [], ratio: 0, props: [],
+  camShot: 0, camAngle: 0,
   hair: {
     len: 2, braid: 0, bangs: 0, side: 0, ends: 0, unify: false,
     colors: {
@@ -28,7 +31,7 @@ const state = {
     outer: 0, hat: 0, head: 0,
     decor: [], decorColor: "white", decorColor2: "white",
     colors: {
-      set: { color: "navy", aux1: "", aux2: "" },
+      set: { color: "navy", aux1: "", aux2: "", split: false, topColor: "white", bottomColor: "navy" },
       top: { color: "white", aux1: "", aux2: "" },
       bottom: { color: "navy", aux1: "", aux2: "" },
       outer: { color: "camel" },
@@ -36,7 +39,7 @@ const state = {
       head: { color: "wine" },
     },
   },
-  socks: 4, shoes: 2, socksColor: "white", shoesColor: "coffee",
+  socks: 4, shoes: 3, socksColor: "white", shoesColor: "coffee", socksThickness: "normal",
 };
 
 const STATUS = (t) => { $("#status").textContent = t || ""; };
@@ -187,8 +190,17 @@ function buildGarmentColors() {
     const gsw = (sel, attr) => MODEL.garmentColors.map((g) =>
       `<button class="sw ${g.id === sel ? "on" : ""}" ${attr}="${g.id}" title="${g.name}" style="background:${g.hex}"></button>`).join("");
     el.innerHTML = `
-      <div class="lbl">${labelOf}配色 · <b>${nameOf(MODEL.garmentColors, c.color)}</b></div>
-      <div class="swatches">${gsw(c.color, "data-gc")}</div>
+      ${part === "set" && c.split
+        ? `<div class="lbl">套装上下分色 · 上衣 <b>${nameOf(MODEL.garmentColors, c.topColor)}</b> / 下装 <b>${nameOf(MODEL.garmentColors, c.bottomColor)}</b></div>`
+        : `<div class="lbl">${labelOf}配色 · <b>${nameOf(MODEL.garmentColors, c.color)}</b></div>
+      <div class="swatches">${gsw(c.color, "data-gc")}</div>`}
+      ${part === "set" ? `<label class="check"><input type="checkbox" data-setsplit="1" ${c.split ? "checked" : ""}> 上衣 / 下装分开配色（两色不同）</label>
+      <div class="gradwrap" ${c.split ? "" : "hidden"}>
+        <div class="lbl">上衣颜色 · <b>${nameOf(MODEL.garmentColors, c.topColor)}</b></div>
+        <div class="swatches">${gsw(c.topColor, "data-gcsettop")}</div>
+        <div class="lbl">下装颜色 · <b>${nameOf(MODEL.garmentColors, c.bottomColor)}</b></div>
+        <div class="swatches">${gsw(c.bottomColor, "data-gcsetbottom")}</div>
+      </div>` : ""}
       ${auxable ? `<label class="check"><input type="checkbox" data-aux="${part}" ${auxOn ? "checked" : ""}> 加辅助色（领口/袖口/纽扣小面积）</label>
       <div class="gradwrap" ${auxOn ? "" : "hidden"}>
         <div class="lbl">辅助色 1 · <b>${c.aux1 ? nameOf(MODEL.garmentColors, c.aux1) : "未选"}</b></div>
@@ -208,12 +220,39 @@ function paintSocks() {
     `<button class="sw ${c.id === sel ? "on" : ""}" ${attr}="${c.id}" title="${c.name}" style="background:${c.hex}"></button>`).join("");
   $("#sockColors").innerHTML = sw(MODEL.sockColors, state.socksColor, "data-sockc");
   $("#shoeColors").innerHTML = sw(MODEL.shoeColors, state.shoesColor, "data-shoec");
+  const thick = MODEL.sockThickness || [];
+  const tIdx = Math.max(0, thick.findIndex((x) => x.id === (state.socksThickness ?? "normal")));
+  const tr = $("#sockThickRange");
+  tr.min = 0; tr.max = Math.max(0, thick.length - 1); tr.step = 1; tr.value = tIdx;
+  $("#sockThickTicks").innerHTML = thick.map((x, i) =>
+    `<span class="${i === tIdx ? "on" : ""}" data-socktick="${i}">${x.name}</span>`).join("");
+  const curThick = thick[tIdx] ?? { name: "普通", text: "" };
+  $("#sockThickName").textContent = curThick.name;
+  tr.oninput = () => {
+    state.socksThickness = (thick[Number(tr.value)] ?? thick[0]).id;
+    tr.value = Math.max(0, thick.findIndex((x) => x.id === state.socksThickness));
+    $$("#sockThickTicks span").forEach((s, i) => s.classList.toggle("on", i === Number(tr.value)));
+    $("#sockThickName").textContent = thick[Number(tr.value)].name;
+    updatePrompt();
+  };
+  $("#sockThickTicks").onclick = (e) => {
+    const b = e.target.closest("[data-socktick]"); if (!b) return;
+    tr.value = Number(b.dataset.socktick); tr.oninput();
+  };
+  const sockNone = (MODEL.socks[state.socks] ?? MODEL.socks[0]).id === "none";
+  $("#sockThickWrap").style.opacity = sockNone ? ".45" : "";
+  $("#sockThickWrap").style.pointerEvents = sockNone ? "none" : "";
+  $("#sockColors").style.opacity = sockNone ? ".45" : "";
+  $("#sockColors").style.pointerEvents = sockNone ? "none" : "";
   const s = MODEL.socks[state.socks] ?? MODEL.socks[0];
   const sc = MODEL.sockColors.find((x) => x.id === state.socksColor) ?? { name: "" };
   $("#sockName").textContent = s.id === "none" ? s.name : `${sc.name} · ${s.name}`;
   const sh = MODEL.shoes[state.shoes] ?? MODEL.shoes[0];
   const shc = MODEL.shoeColors.find((x) => x.id === state.shoesColor) ?? { name: "" };
-  $("#shoeName").textContent = `${shc.name} · ${sh.name}`;
+  $("#shoeName").textContent = sh.id === "none" ? sh.name : `${shc.name} · ${sh.name}`;
+  const shoeNone = sh.id === "none";
+  $("#shoeColors").style.opacity = shoeNone ? ".45" : "";
+  $("#shoeColors").style.pointerEvents = shoeNone ? "none" : "";
 }
 
 /* ---------------- 参数 ---------------- */
@@ -243,6 +282,9 @@ function params() {
     clothTopColor: cloth.colors.top.color,
     clothBottomColor: cloth.colors.bottom.color,
     clothSetColor: cloth.colors.set.color,
+    clothSetSplit: cloth.mode === "set" && !!cloth.colors.set.split,
+    clothSetTopColor: cloth.mode === "set" ? (cloth.colors.set.topColor || cloth.colors.set.color) : null,
+    clothSetBottomColor: cloth.mode === "set" ? (cloth.colors.set.bottomColor || cloth.colors.set.color) : null,
     clothTopAux1: cloth.colors.top.aux1 || null,
     clothTopAux2: cloth.colors.top.aux2 || null,
     clothBottomAux1: cloth.colors.bottom.aux1 || null,
@@ -260,12 +302,18 @@ function params() {
     hemLength: MODEL.hemLengths[cloth.hem].id,
     socks: MODEL.socks[state.socks].id,
     socksColor: state.socksColor,
+    socksThickness: state.socksThickness ?? "normal",
     shoes: MODEL.shoes[state.shoes].id,
     shoesColor: state.shoesColor,
     pose: MODEL.poses[state.pose].id,
     scene: MODEL.scenes[state.scene].id,
-    atmospheres: state.atmos,
+    props: MODEL.props.filter((x) => state.props.includes(x.id)).map((x) => x.id),
+    atmospheres: MODEL.atmospheres.filter((x) => state.atmos.includes(x.id)).map((x) => x.id),
     style: MODEL.styles[state.style].id,
+    effects: MODEL.effects.filter((x) => state.effects.includes(x.id)).map((x) => x.id),
+    ratio: MODEL.ratios[state.ratio].id,
+    cameraShot: (MODEL.cameraShots[state.camShot] || MODEL.cameraShots[0]).id,
+    cameraAngle: (MODEL.cameraAngles[state.camAngle] || MODEL.cameraAngles[0]).id,
   };
   for (const part of HAIR_PARTS) {
     const c = state.hair.colors[part];
@@ -325,7 +373,12 @@ function adopt(c, seed) {
   cl.head = idxOf(MODEL.headwears, c.clothHead);
   cl.colors.top = { color: c.clothTopColor || "white", aux1: c.clothTopAux1 || "", aux2: c.clothTopAux2 || "" };
   cl.colors.bottom = { color: c.clothBottomColor || "navy", aux1: c.clothBottomAux1 || "", aux2: c.clothBottomAux2 || "" };
-  cl.colors.set = { color: c.clothSetColor || c.clothColor || "navy", aux1: c.clothSetAux1 || "", aux2: c.clothSetAux2 || "" };
+  cl.colors.set = {
+    color: c.clothSetColor || c.clothColor || "navy", aux1: c.clothSetAux1 || "", aux2: c.clothSetAux2 || "",
+    split: !!c.clothSetSplit,
+    topColor: c.clothSetTopColor || c.clothSetColor || c.clothColor || "white",
+    bottomColor: c.clothSetBottomColor || c.clothSetColor || c.clothColor || "navy",
+  };
   cl.colors.outer = { color: c.clothOuterColor || "camel" };
   cl.colors.hat = { color: c.clothHatColor || "brown" };
   cl.colors.head = { color: c.clothHeadColor || "wine" };
@@ -336,10 +389,16 @@ function adopt(c, seed) {
   state.shoes = idxOf(MODEL.shoes, c.shoes);
   state.socksColor = c.socksColor || "white";
   state.shoesColor = c.shoesColor || "black";
+  state.socksThickness = c.socksThickness || "normal";
   state.pose = idxOf(MODEL.poses, c.pose);
   state.scene = idxOf(MODEL.scenes, c.scene);
+  state.props = Array.isArray(c.props) && c.props.length ? [...c.props] : ["none"];
   state.atmos = Array.isArray(c.atmospheres) && c.atmospheres.length ? [...c.atmospheres] : ["none"];
   state.style = c.style ? idxOf(MODEL.styles, c.style) : 0;
+  state.effects = Array.isArray(c.effects) ? [...c.effects] : [];
+  state.ratio = c.ratio ? idxOf(MODEL.ratios, c.ratio) : 0;
+  state.camShot = c.cameraShot ? idxOf(MODEL.cameraShots, c.cameraShot) : 0;
+  state.camAngle = c.cameraAngle ? idxOf(MODEL.cameraAngles, c.cameraAngle) : 0;
   state.heightCm = c.heightCm;
   state.headCount = c.headCount;
   renderAll();
@@ -360,8 +419,9 @@ async function doGenerate() {
   STATUS("生成中…约 15 秒");
   try {
     const body = params();
-    const channel = $("#channel")?.value || "workbuddy";
+    const channel = $("#channel")?.value || "doubao";
     body.channel = channel;
+    body.noWm = $("#noWm")?.checked !== false;
     body.seed = Math.floor(Math.random() * 1e9);
     const r = await fetch("/api/generate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     const d = await r.json();
@@ -379,10 +439,21 @@ async function doGenerate() {
     $("#btnGen").disabled = false;
   }
 }
-$("#channel")?.addEventListener("change", (e) => {
-  const doubao = e.target.value === "doubao";
-  $("#btnGen").textContent = doubao ? "生成（豆包 · 0 积分）" : "生成（约 6.91 积分）";
-});
+const CHANNEL_HINTS = {
+  doubao: "豆包：通过 DSH 上的「dsh-doubao-browser」插件出图（0 积分 · 走豆包网页额度）。需 DSH 本体在运行、该插件已加载并完成豆包登录；插件用屏幕外的 Edge 跑，不会弹窗。",
+  gateway: "网关：通过 WorkBuddy 反代网关（默认 http://127.0.0.1:8787）出图。需反代网关服务在跑、并带有效 key（环境变量 WB_GATEWAY / WB_GATEWAY_KEY 可改）。",
+  workbuddy: "直连：直接调 WorkBuddy 出图（约 6.91 积分/张）。只扣「当前连接的账号」（即 WorkBuddy 插件里登录的那个），不在账号池里轮询换号；需 DSH 在运行以读到当前账号。",
+};
+function updateChannelHint() {
+  const v = $("#channel")?.value || "doubao";
+  // 渠道的详细调用方式统一写在《出图渠道说明.md》，界面上不显示任何说明文字
+  const el = $("#channelHint");
+  if (el) el.textContent = "";
+  if ($("#btnGen")) $("#btnGen").textContent = v === "doubao" ? "生成（豆包 · 0 积分）" : "生成（约 6.91 积分）";
+}
+$("#channel")?.addEventListener("change", updateChannelHint);
+// 初始文案与提示跟着下拉当前选中项走（默认是豆包）
+updateChannelHint();
 function showImage(file, id) {  const img = $("#result");
   img.src = "/out/" + file;
   img.hidden = false;
@@ -409,6 +480,21 @@ function buildScene() {
   const el = $("#sceneGrid");
   chipRow(el, MODEL.scenes, state.scene, "data-scene");
   el.onclick = (e) => { const b = e.target.closest("[data-scene]"); if (!b) return; state.scene = Number(b.dataset.scene); buildScene(); updatePrompt(); };
+  const pr = $("#propGrid");
+  const props = MODEL.props || [];
+  pr.innerHTML = props.map((x) =>
+    `<button class="chip ${state.props.includes(x.id) ? "on" : ""}" data-prop="${x.id}" title="${x.text || "不带道具"}">${x.name}</button>`).join("");
+  pr.onclick = (e) => {
+    const b = e.target.closest("[data-prop]"); if (!b) return;
+    const id = b.dataset.prop;
+    if (id === "none") state.props = ["none"];
+    else {
+      state.props = state.props.filter((x) => x !== "none");
+      const i = state.props.indexOf(id);
+      if (i < 0) state.props.push(id); else state.props.splice(i, 1);
+    }
+    buildScene(); updatePrompt();
+  };
   const at = $("#atmosGrid");
   at.innerHTML = MODEL.atmospheres.map((x) => `<button class="chip ${state.atmos.includes(x.id) ? "on" : ""}" data-atmos="${x.id}">${x.name}</button>`).join("");
   at.onclick = (e) => {
@@ -423,10 +509,48 @@ function buildScene() {
     buildScene(); updatePrompt();
   };
 }
-function buildStyle() {
-  const el = $("#styleGrid");
-  chipRow(el, MODEL.styles, state.style, "data-style");
-  el.onclick = (e) => { const b = e.target.closest("[data-style]"); if (!b) return; state.style = Number(b.dataset.style); buildStyle(); updatePrompt(); };
+function buildView() {
+  const r = $("#ratioGrid");
+  chipRow(r, MODEL.ratios, state.ratio, "data-ratio");
+  r.onclick = (e) => {
+    const b = e.target.closest("[data-ratio]"); if (!b) return;
+    state.ratio = Number(b.dataset.ratio); buildView(); updatePrompt();
+  };
+  // 画风（原「画风」页签并进来）
+  const sg = $("#styleGrid");
+  chipRow(sg, MODEL.styles, state.style, "data-style");
+  sg.onclick = (e) => { const b = e.target.closest("[data-style]"); if (!b) return; state.style = Number(b.dataset.style); buildView(); updatePrompt(); };
+  // 视角：景别（视野距离）+ 机位角度
+  const sh = $("#shotGrid");
+  chipRow(sh, MODEL.cameraShots, state.camShot, "data-shot");
+  sh.onclick = (e) => {
+    const b = e.target.closest("[data-shot]"); if (!b) return;
+    state.camShot = Number(b.dataset.shot); buildView(); updatePrompt();
+  };
+  const an = $("#angleGrid");
+  chipRow(an, MODEL.cameraAngles, state.camAngle, "data-angle");
+  an.onclick = (e) => {
+    const b = e.target.closest("[data-angle]"); if (!b) return;
+    state.camAngle = Number(b.dataset.angle); buildView(); updatePrompt();
+  };
+  const cf = $("#camHint");
+  if (cf) {
+    const s = MODEL.cameraShots[state.camShot] || MODEL.cameraShots[0];
+    const a = MODEL.cameraAngles[state.camAngle] || MODEL.cameraAngles[0];
+    cf.textContent = s.id === "full" && a.id === "eye"
+      ? "现在是默认的「全身 + 平视」，构图沿用原来的立绘取景。想让人物别撑满画面，把视野距离调到「远景」；想看侧脸/低角度，换下面的视角。改任一项后出图不再做身高归一化。"
+      : `当前取景：${s.name} · ${a.name}。非「全身 + 平视」时不做身高归一化，同一角色建议固定一种景别对比出图。`;
+  }
+  const ef = $("#effectGrid");
+  ef.innerHTML = MODEL.effects.map((x) =>
+    `<button class="chip ${state.effects.includes(x.id) ? "on" : ""}" data-effect="${x.id}">${x.name}</button>`).join("");
+  ef.onclick = (e) => {
+    const b = e.target.closest("[data-effect]"); if (!b) return;
+    const id = b.dataset.effect;
+    const i = state.effects.indexOf(id);
+    if (i < 0) state.effects.push(id); else state.effects.splice(i, 1);
+    buildView(); updatePrompt();
+  };
 }
 
 function renderAll() {
@@ -440,7 +564,7 @@ function renderAll() {
   paintSocks();
   buildPose();
   buildScene();
-  buildStyle();
+  buildView();
   updatePrompt();
 }
 
@@ -622,12 +746,26 @@ function bind() {
     const wrap = sw.closest("[data-gcolors]"); if (!wrap) return;
     const part = wrap.dataset.gcolors; const c = state.cloth.colors[part];
     if (sw.dataset.gc) c.color = sw.dataset.gc;
-    else if (sw.dataset.gc1) c.aux1 = sw.dataset.gc1;
+    else if (sw.dataset.gcsettop) {
+      c.topColor = sw.dataset.gcsettop;
+      // 上下装必须两色不同：撞了就把另一件自动换掉，别让用户选到非法组合
+      if (c.topColor === c.bottomColor) c.bottomColor = firstGarmentColorBesides(c.topColor);
+    } else if (sw.dataset.gcsetbottom) {
+      c.bottomColor = sw.dataset.gcsetbottom;
+      if (c.topColor === c.bottomColor) c.topColor = firstGarmentColorBesides(c.bottomColor);
+    } else if (sw.dataset.gc1) c.aux1 = sw.dataset.gc1;
     else if (sw.dataset.gc2) c.aux2 = sw.dataset.gc2;
     else return;
     buildGarmentColors(); updatePrompt();
   };
   $(".pane[data-pane=cloth]").onchange = (e) => {
+    const sp = e.target.closest("[data-setsplit]");
+    if (sp) {
+      const c = state.cloth.colors.set;
+      c.split = sp.checked;
+      if (c.split && c.topColor === c.bottomColor) c.bottomColor = firstGarmentColorBesides(c.topColor);
+      buildGarmentColors(); updatePrompt(); return;
+    }
     const a = e.target.closest("[data-aux]"); if (!a) return;
     const part = a.dataset.aux; const c = state.cloth.colors[part];
     if (a.checked) {
