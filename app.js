@@ -31,7 +31,7 @@ const state = {
     outer: 0, hat: 0, head: 0,
     decor: [], decorColor: "white", decorColor2: "white",
     colors: {
-      set: { color: "navy", aux1: "", aux2: "", split: false, topColor: "white", bottomColor: "navy" },
+      set: { color: "navy", aux1: "", aux2: "", split: false, topColor: "white", bottomColor: "navy", topAux1: "", topAux2: "", bottomAux1: "", bottomAux2: "", topSleeve: "long", bottomHem: "knee" },
       top: { color: "white", aux1: "", aux2: "" },
       bottom: { color: "navy", aux1: "", aux2: "" },
       outer: { color: "camel" },
@@ -135,12 +135,16 @@ function paintCloth() {
   const setMode = state.cloth.mode === "set";
   $$("#clothSubtabs .subtab").forEach((b) => {
     const c = b.dataset.csub;
-    const hide = setMode ? c === "top" || c === "bottom" : c === "set";
+    let hide;
+    if (c === "set") hide = !setMode;
+    else if (c === "top" || c === "bottom") hide = setMode;
+    else if (c === "settop" || c === "setbottom") hide = !setMode;
+    else hide = false;
     b.hidden = hide;
     b.style.display = hide ? "none" : "";
   });
   if (setMode && (state.csub === "top" || state.csub === "bottom")) state.csub = "set";
-  if (!setMode && state.csub === "set") state.csub = "top";
+  if (!setMode && (state.csub === "set" || state.csub === "settop" || state.csub === "setbottom")) state.csub = "top";
   $$("#clothSubtabs .subtab").forEach((b) => b.classList.toggle("on", b.dataset.csub === state.csub));
   $$(".clothpart").forEach((s) => s.classList.toggle("on", s.dataset.cpart === state.csub));
   $("#splitNote").hidden = state.cloth.mode !== "split";
@@ -160,6 +164,7 @@ function buildCloth() {
   chipRow($("#headGrid"), MODEL.headwears, state.cloth.head, "data-head");
   paintCloth();
   buildGarmentColors();
+  buildSetParts();
   buildDecor();
 }
 
@@ -190,17 +195,8 @@ function buildGarmentColors() {
     const gsw = (sel, attr) => MODEL.garmentColors.map((g) =>
       `<button class="sw ${g.id === sel ? "on" : ""}" ${attr}="${g.id}" title="${g.name}" style="background:${g.hex}"></button>`).join("");
     el.innerHTML = `
-      ${part === "set" && c.split
-        ? `<div class="lbl">套装上下分色 · 上衣 <b>${nameOf(MODEL.garmentColors, c.topColor)}</b> / 下装 <b>${nameOf(MODEL.garmentColors, c.bottomColor)}</b></div>`
-        : `<div class="lbl">${labelOf}配色 · <b>${nameOf(MODEL.garmentColors, c.color)}</b></div>
-      <div class="swatches">${gsw(c.color, "data-gc")}</div>`}
-      ${part === "set" ? `<label class="check"><input type="checkbox" data-setsplit="1" ${c.split ? "checked" : ""}> 上衣 / 下装分开配色（两色不同）</label>
-      <div class="gradwrap" ${c.split ? "" : "hidden"}>
-        <div class="lbl">上衣颜色 · <b>${nameOf(MODEL.garmentColors, c.topColor)}</b></div>
-        <div class="swatches">${gsw(c.topColor, "data-gcsettop")}</div>
-        <div class="lbl">下装颜色 · <b>${nameOf(MODEL.garmentColors, c.bottomColor)}</b></div>
-        <div class="swatches">${gsw(c.bottomColor, "data-gcsetbottom")}</div>
-      </div>` : ""}
+      <div class="lbl">${labelOf}配色 · <b>${nameOf(MODEL.garmentColors, c.color)}</b></div>
+      <div class="swatches">${gsw(c.color, "data-gc")}</div>
       ${auxable ? `<label class="check"><input type="checkbox" data-aux="${part}" ${auxOn ? "checked" : ""}> 加辅助色（领口/袖口/纽扣小面积）</label>
       <div class="gradwrap" ${auxOn ? "" : "hidden"}>
         <div class="lbl">辅助色 1 · <b>${c.aux1 ? nameOf(MODEL.garmentColors, c.aux1) : "未选"}</b></div>
@@ -210,6 +206,29 @@ function buildGarmentColors() {
       </div>` : ""}`;
     el.dataset.gpart = part;
   }
+}
+
+function buildSetParts() {
+  const cs = state.cloth.colors.set;
+  if (!$("#setTopColorSw")) return;
+  const gsw = (sel, attr) => MODEL.garmentColors.map((g) =>
+    `<button class="sw ${g.id === sel ? "on" : ""}" ${attr}="${g.id}" title="${g.name}" style="background:${g.hex}"></button>`).join("");
+  $("#setTopColorSw").innerHTML = gsw(cs.topColor, "data-settopc");
+  $("#setBottomColorSw").innerHTML = gsw(cs.bottomColor, "data-setbotc");
+  $("#setTopSleeveChips").innerHTML = MODEL.sleeveLengths.map((s) =>
+    `<button class="chip ${s.id === cs.topSleeve ? "on" : ""}" data-settopsleeve="${s.id}">${s.name}</button>`).join("");
+  $("#setBottomHemChips").innerHTML = MODEL.hemLengths.map((h) =>
+    `<button class="chip ${h.id === cs.bottomHem ? "on" : ""}" data-setbothehm="${h.id}">${h.name}</button>`).join("");
+  const setAux = (on, wrap, n1, n2, s1, s2, a1, a2, attr1, attr2) => {
+    $(on).checked = !!a1;
+    $(wrap).hidden = !a1;
+    $(n1).textContent = a1 ? nameOf(MODEL.garmentColors, a1) : "未选";
+    $(n2).textContent = a2 ? nameOf(MODEL.garmentColors, a2) : "未选";
+    $(s1).innerHTML = gsw(a1, attr1);
+    $(s2).innerHTML = gsw(a2, attr2);
+  };
+  setAux("#setTopAuxOn", "#setTopAuxWrap", "#setTopAux1Name", "#setTopAux2Name", "#setTopAux1Sw", "#setTopAux2Sw", cs.topAux1, cs.topAux2, "data-settopaux1", "data-settopaux2");
+  setAux("#setBottomAuxOn", "#setBottomAuxWrap", "#setBottomAux1Name", "#setBottomAux2Name", "#setBottomAux1Sw", "#setBottomAux2Sw", cs.bottomAux1, cs.bottomAux2, "data-setbotaux1", "data-setbotaux2");
 }
 
 /* ---------------- 袜鞋 ---------------- */
@@ -282,9 +301,15 @@ function params() {
     clothTopColor: cloth.colors.top.color,
     clothBottomColor: cloth.colors.bottom.color,
     clothSetColor: cloth.colors.set.color,
-    clothSetSplit: cloth.mode === "set" && !!cloth.colors.set.split,
+    clothSetSplit: cloth.mode === "set" && (cloth.colors.set.topColor !== cloth.colors.set.bottomColor),
     clothSetTopColor: cloth.mode === "set" ? (cloth.colors.set.topColor || cloth.colors.set.color) : null,
     clothSetBottomColor: cloth.mode === "set" ? (cloth.colors.set.bottomColor || cloth.colors.set.color) : null,
+    clothSetTopAux1: cloth.mode === "set" ? (cloth.colors.set.topAux1 || null) : null,
+    clothSetTopAux2: cloth.mode === "set" ? (cloth.colors.set.topAux2 || null) : null,
+    clothSetBottomAux1: cloth.mode === "set" ? (cloth.colors.set.bottomAux1 || null) : null,
+    clothSetBottomAux2: cloth.mode === "set" ? (cloth.colors.set.bottomAux2 || null) : null,
+    clothSetTopSleeve: cloth.mode === "set" ? (cloth.colors.set.topSleeve || "long") : null,
+    clothSetBottomHem: cloth.mode === "set" ? (cloth.colors.set.bottomHem || "knee") : null,
     clothTopAux1: cloth.colors.top.aux1 || null,
     clothTopAux2: cloth.colors.top.aux2 || null,
     clothBottomAux1: cloth.colors.bottom.aux1 || null,
@@ -379,6 +404,9 @@ function adopt(c, seed) {
     split: !!c.clothSetSplit,
     topColor: c.clothSetTopColor || c.clothSetColor || c.clothColor || "white",
     bottomColor: c.clothSetBottomColor || c.clothSetColor || c.clothColor || "navy",
+    topAux1: c.clothSetTopAux1 || "", topAux2: c.clothSetTopAux2 || "",
+    bottomAux1: c.clothSetBottomAux1 || "", bottomAux2: c.clothSetBottomAux2 || "",
+    topSleeve: c.clothSetTopSleeve || "long", bottomHem: c.clothSetBottomHem || "knee",
   };
   cl.colors.outer = { color: c.clothOuterColor || "camel" };
   cl.colors.hat = { color: c.clothHatColor || "brown" };
@@ -723,7 +751,7 @@ function bind() {
     state.csub = b.dataset.csub; paintCloth();
   };
   $(".pane[data-pane=cloth]").onclick = (e) => {
-    const t = e.target.closest("[data-mode],[data-set],[data-top],[data-bottom],[data-sleeve],[data-hem],[data-outer],[data-hat],[data-head]");
+    const t = e.target.closest("[data-mode],[data-set],[data-top],[data-bottom],[data-sleeve],[data-hem],[data-settopsleeve],[data-setbothehm],[data-outer],[data-hat],[data-head]");
     if (t) {
       const d = t.dataset;
       if ("mode" in d) state.cloth.mode = MODEL.clothModes[Number(d.mode)].id;
@@ -744,6 +772,8 @@ function bind() {
       else if ("bottom" in d) state.cloth.bottom = Number(d.bottom);
       else if ("sleeve" in d) state.cloth.sleeve = Number(d.sleeve);
       else if ("hem" in d) state.cloth.hem = Number(d.hem);
+      else if ("settopsleeve" in d) state.cloth.colors.set.topSleeve = d.settopsleeve;
+      else if ("setbothehm" in d) state.cloth.colors.set.bottomHem = d.setbothehm;
       else if ("outer" in d) state.cloth.outer = Number(d.outer);
       else if ("hat" in d) state.cloth.hat = Number(d.hat);
       else if ("head" in d) state.cloth.head = Number(d.head);
@@ -757,6 +787,12 @@ function bind() {
       buildDecor(); updatePrompt(); return;
     }
     const sw = e.target.closest(".sw");
+    if (sw && sw.dataset.settopc) { state.cloth.colors.set.topColor = sw.dataset.settopc; buildSetParts(); updatePrompt(); return; }
+    if (sw && sw.dataset.setbotc) { state.cloth.colors.set.bottomColor = sw.dataset.setbotc; buildSetParts(); updatePrompt(); return; }
+    if (sw && sw.dataset.settopaux1) { state.cloth.colors.set.topAux1 = sw.dataset.settopaux1; buildSetParts(); updatePrompt(); return; }
+    if (sw && sw.dataset.settopaux2) { state.cloth.colors.set.topAux2 = sw.dataset.settopaux2; buildSetParts(); updatePrompt(); return; }
+    if (sw && sw.dataset.setbotaux1) { state.cloth.colors.set.bottomAux1 = sw.dataset.setbotaux1; buildSetParts(); updatePrompt(); return; }
+    if (sw && sw.dataset.setbotaux2) { state.cloth.colors.set.bottomAux2 = sw.dataset.setbotaux2; buildSetParts(); updatePrompt(); return; }
     if (sw && sw.dataset.dec1) { state.cloth.decorColor = sw.dataset.dec1; buildDecor(); updatePrompt(); return; }
     if (sw && sw.dataset.dec2) { state.cloth.decorColor2 = sw.dataset.dec2; buildDecor(); updatePrompt(); return; }
     if (!sw) return;
@@ -782,6 +818,20 @@ function bind() {
       c.split = sp.checked;
       if (c.split && c.topColor === c.bottomColor) c.bottomColor = firstGarmentColorBesides(c.topColor);
       buildGarmentColors(); updatePrompt(); return;
+    }
+    if (e.target.id === "setTopAuxOn" || e.target.id === "setBottomAuxOn") {
+      const isTop = e.target.id === "setTopAuxOn";
+      const cs = state.cloth.colors.set;
+      if (e.target.checked) {
+        const pool = MODEL.garmentColors.map((x) => x.id);
+        const cur = isTop ? cs.topColor : cs.bottomColor;
+        const a1 = pool.find((x) => x !== cur) ?? pool[0];
+        const a2 = pool.find((x) => x !== cur && x !== a1) ?? pool[0];
+        if (isTop) { cs.topAux1 = a1; cs.topAux2 = a2; } else { cs.bottomAux1 = a1; cs.bottomAux2 = a2; }
+      } else {
+        if (isTop) { cs.topAux1 = ""; cs.topAux2 = ""; } else { cs.bottomAux1 = ""; cs.bottomAux2 = ""; }
+      }
+      buildSetParts(); updatePrompt(); return;
     }
     const a = e.target.closest("[data-aux]"); if (!a) return;
     const part = a.dataset.aux; const c = state.cloth.colors[part];

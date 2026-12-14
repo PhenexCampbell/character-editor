@@ -4,20 +4,23 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
-import { rt as WorkBuddyUpstreamClient } from "file:///C:/Users/Phenex/.dsh/profiles/desktop/node_modules/dsh-connect-workbuddy/lib/host-heartbeat-rywAETQM.js";
-import { buildPrompt, randomCharacter, checkOne, MODEL } from "../build-character.mjs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+// WorkBuddy 客户端模块由插件提供；可用环境变量 WORKBUDDY_CLIENT_LIB 覆盖，缺省指向本机插件路径
+const WB_CLIENT_LIB = process.env.WORKBUDDY_CLIENT_LIB || "C:/Users/Phenex/.dsh/profiles/desktop/node_modules/dsh-connect-workbuddy/lib/host-heartbeat-rywAETQM.js";
+let WorkBuddyUpstreamClient = null;
+try { ({ rt: WorkBuddyUpstreamClient } = await import(pathToFileURL(WB_CLIENT_LIB).href)); } catch (e) { console.warn("WorkBuddy 客户端模块未加载（直连通道不可用）:", e.message); }
+import { buildPrompt, randomCharacter, checkOne, MODEL } from "./lib/build-character.mjs";
 import { ensureImageMode } from "./doubao-cdp.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, "..");
+const ROOT = HERE;
 const OUT = path.join(HERE, "out");
 const PREV = path.join(HERE, "previews");
-const PY = "C:/Users/Phenex/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe";
-const WM = path.join(ROOT, "_wm_wb.py");
+const PY = process.env.PYTHON || "python";
+const WM = path.join(HERE, "lib", "_wm_wb.py");
 
 // 立绘身高归一化：按年龄把人物缩放到固定像素高（纯白底立绘才做）
-const NORM = path.join(HERE, "_norm.py");
+const NORM = path.join(HERE, "lib", "_norm.py");
 const AGE_CM = { 9:128, 10:133, 11:137, 12:140, 13:145, 14:149, 15:152, 16:155, 17:158, 18:160, 19:162, 20:164 };
 // 画面比例：从模型里取像素尺寸（WorkBuddy alpha 上限 2560 / 4.19MP，这些都合法）
 function ratioSize(params) {
@@ -53,9 +56,10 @@ function normalizeOut(fin, params) {
   const r = spawnSync(PY, [NORM, fin, String(normHeightPx(params.age, h)), String(w), String(h)], { encoding: "utf8" });
   if (r.status !== 0) console.error("身高归一化失败:", (r.stderr || r.stdout || "").slice(0, 200));
 }
-const VAULT = "C:/Users/Phenex/.dsh/workbuddy-vault/cn";
+const VAULT = process.env.WORKBUDDY_VAULT || "C:/Users/Phenex/.dsh/workbuddy-vault/cn";
 const TPL = path.join(ROOT, "_templates.json");
 const PORT = Number(process.env.PORT ?? 3211);
+const HOST = process.env.HOST || "127.0.0.1"; // 绑定地址：默认仅本机；要局域网访问设 HOST=0.0.0.0
 
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(PREV, { recursive: true });
@@ -89,7 +93,9 @@ function loadAccounts() {
 }
 
 let accounts = loadAccounts();
-const client = new WorkBuddyUpstreamClient(undefined, {}, {});
+const client = WorkBuddyUpstreamClient
+  ? new WorkBuddyUpstreamClient(undefined, {}, {})
+  : { generateImage: async () => { throw new Error("未配置 WorkBuddy 客户端模块（WORKBUDDY_CLIENT_LIB），请改用 channel=gateway 或 doubao"); } };
 
 // 「直连 WorkBuddy」只扣当前连接的账号，不在账号池里轮询换号。
 // 当前账号 = DSH 的 workbuddy 插件 /usage 路由返回的 accountId（即插件卡片上的「当前账号」）。
@@ -269,7 +275,7 @@ async function generateDoubao(params, prompt) {
 }
 
 const GATEWAY_BASE = process.env.WB_GATEWAY || "http://127.0.0.1:8787";
-const GATEWAY_KEY = process.env.WB_GATEWAY_KEY || "sk-wb-t2_HUh86r4n7i-6aj1cJs_LZNwZ7jbpL";
+const GATEWAY_KEY = process.env.WB_GATEWAY_KEY || "";
 async function generateGateway(params, prompt, size) {
   const body = { model: "hunyuan-image-alpha", prompt, size: size || "1024x1365", n: 1 };
   const r = await fetch(GATEWAY_BASE + "/v1/images/generations", {
@@ -540,6 +546,6 @@ const server = http.createServer(async (req, res) => {
   send(res, 200, fs.readFileSync(file), MIME[path.extname(file)] ?? "application/octet-stream");
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`人物编辑器 http://127.0.0.1:${PORT}/  （账号 ${accounts.length} 个）`);
+server.listen(PORT, HOST, () => {
+  console.log(`人物编辑器 http://${HOST}:${PORT}/  （账号 ${accounts.length} 个）`);
 });

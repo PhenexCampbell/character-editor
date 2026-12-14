@@ -122,6 +122,8 @@
             <div class="chips" id="clothModes"></div>
             <div class="subtabs" id="clothSubtabs">
               <button class="subtab on" data-csub="set">套装</button>
+              <button class="subtab" data-csub="settop" hidden="" style="display:none;">上衣</button>
+              <button class="subtab" data-csub="setbottom" hidden="" style="display:none;">下装</button>
               <button class="subtab" data-csub="top" hidden="" style="display: none;">上衣</button>
               <button class="subtab" data-csub="bottom" hidden="" style="display: none;">下装</button>
               <button class="subtab" data-csub="outer">外套</button>
@@ -132,7 +134,40 @@
             <section class="clothpart on" data-cpart="set">
               <div class="lbl">整件套装</div>
               <div class="chips" id="setGrid"></div>
-              <div class="group" data-gcolors="set" data-gpart="set"></div>
+            </section>
+            <section class="clothpart" data-cpart="settop">
+              <div class="lbl">套装上衣</div>
+              <div class="row">
+                <div class="lbl">上衣颜色<span class="dim2" id="setTopColorName">白</span></div>
+                <div class="swatches" id="setTopColorSw"></div>
+              </div>
+              <div class="lbl">上衣袖长</div>
+              <div class="chips" id="setTopSleeveChips"></div>
+              <div class="lbl">上衣辅助色（领口/袖口等小面积）</div>
+              <label class="chk"><input type="checkbox" id="setTopAuxOn"> 启用辅助色</label>
+              <div id="setTopAuxWrap" hidden="">
+                <div class="lbl">辅助色 1<span class="dim2" id="setTopAux1Name">红</span></div>
+                <div class="swatches" id="setTopAux1Sw"></div>
+                <div class="lbl">辅助色 2<span class="dim2" id="setTopAux2Name">金</span></div>
+                <div class="swatches" id="setTopAux2Sw"></div>
+              </div>
+            </section>
+            <section class="clothpart" data-cpart="setbottom">
+              <div class="lbl">套装下装</div>
+              <div class="row">
+                <div class="lbl">下装颜色<span class="dim2" id="setBottomColorName">藏青</span></div>
+                <div class="swatches" id="setBottomColorSw"></div>
+              </div>
+              <div class="lbl">下装长度</div>
+              <div class="chips" id="setBottomHemChips"></div>
+              <div class="lbl">下装辅助色（腰带/裙边等小面积）</div>
+              <label class="chk"><input type="checkbox" id="setBottomAuxOn"> 启用辅助色</label>
+              <div id="setBottomAuxWrap" hidden="">
+                <div class="lbl">辅助色 1<span class="dim2" id="setBottomAux1Name">红</span></div>
+                <div class="swatches" id="setBottomAux1Sw"></div>
+                <div class="lbl">辅助色 2<span class="dim2" id="setBottomAux2Name">金</span></div>
+                <div class="swatches" id="setBottomAux2Sw"></div>
+              </div>
             </section>
             <section class="clothpart" data-cpart="top">
               <div class="lbl">上衣</div>
@@ -241,10 +276,14 @@
 
           <div class="pane" data-pane="about">
             <div class="about">
-              <div class="about-ver">人物模板编辑器 <b>v0.20</b></div>
-              <div class="note">数据版本 character-model：v6 · 端口 3211 · 2026-12-13</div>
+              <div class="about-ver">人物模板编辑器 <b>v0.25</b></div>
+              <div class="note">数据版本 character-model：v6 · 端口 3211 · 2026-12-14</div>
               <h3>更新记录</h3>
               <ul class="changelog">
+                <li><b>v0.25 · 12-14</b> 后端 server.mjs 支持 <b>HOST</b> 环境变量（默认 127.0.0.1 仅本机；设 HOST=0.0.0.0 可局域网/手机访问），并对独立运行做可移植化（依赖统一放 lib/，PYTHON / WORKBUDDY_VAULT / WB_GATEWAY_KEY 走环境变量）。</li>
+                <li><b>v0.24 · 12-14</b> 套装页配色块与「上衣 / 下装」页签重复冲突 → 删除套装页整块「套装配色」，套装颜色统一到「上衣 / 下装」页签设置（想要单色就把两色选成相同）。</li>
+                <li><b>v0.23 · 12-14</b> 内容大扩充：氛围 +11、环境 +8（欧式别墅/山崖/海岛/轮船/帆船/火车/汽车/飞机）、套装 +9（海盗/绅士/飞行员/护士/侦探/厨师/修女/魔法少女/泳装）、上衣 +6、下装 +7、外套 +4、帽子 +5、头饰 +5、装饰 +5、道具 +6、画面效果 +3。</li>
+                <li><b>v0.22 · 12-13</b> 套装页新增「上衣」「下装」两个子页签，可分别设置 颜色 / 辅助色 / 长度（袖长；下装长度按款式自动写成裙摆或裤脚）。</li>
                 <li><b>v0.20 · 12-13</b> 渠道说明从界面彻底移除（下拉框不再挂悬停说明），详细调用方式统一写进 <b>出图渠道说明.md</b>；第三个渠道正名 <b>WorkBuddy 网关</b>（它连的是本机 127.0.0.1:8787 的 workbuddy-gateway，也就是「网关」本身就是反代转 copilot.tencent.com 的那个服务，不是另有一个「反代」服务）；第三个渠道「直连」也简化为 <b>WorkBuddy 直连</b>。</li>
                 <li><b>v0.19 · 12-13</b> 去掉界面上常驻的渠道说明框；渠道依赖说明改成<b>鼠标悬停在下拉框上时显示</b>（title 提示），不占用版面。出图结果信息（如「豆包 Seedream · 尺寸 · 0 积分」）仍单独一行显示在按钮上方。</li>
                 <li><b>v0.18 · 12-13</b> 出图渠道的<b>说明文字挪到按钮上方单独一行</b>（原来挤在按钮行末尾），正文上下留出间距；渠道默认豆包，三渠道各带依赖说明。</li>
@@ -275,7 +314,7 @@
     </section>
   </div>
 </div>
-<script type="module" src="/app.js?v=40"></script>
+<script type="module" src="/app.js?v=41"></script>
 
 
 </body></html>
